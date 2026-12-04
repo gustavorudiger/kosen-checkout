@@ -14,8 +14,11 @@ const emailOk = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 const kConta = e => "c-" + createHash("sha256").update(e).digest("hex").slice(0, 40);
 const SESSAO_DIAS = 30;
 
+const segredoTexto = () => Netlify.env.get("SESSION_SECRET") || Netlify.env.get("ADMIN_PASSWORD") || Netlify.env.get("MP_WEBHOOK_SECRET") || "";
+// Sem nenhuma chave no Netlify, o login fica desligado (senão qualquer pessoa conseguiria forjar uma sessão).
 const segredo = () => {
-  const s = Netlify.env.get("SESSION_SECRET") || Netlify.env.get("ADMIN_PASSWORD") || Netlify.env.get("MP_WEBHOOK_SECRET") || "";
+  const s = segredoTexto();
+  if (s.length < 10) throw new Error("SEM_SEGREDO");
   return createHash("sha256").update("kosen-cliente:" + s).digest();
 };
 const hashSenha = (senha, sal = randomBytes(16).toString("hex")) => ({ sal, hash: scryptSync(senha, sal, 64).toString("hex") });
@@ -58,6 +61,7 @@ const publico = c => ({ nome: c.nome, email: c.email, fone: c.fone || "", endere
 
 export default async (req, context) => {
   if (req.method !== "POST") return json({ erro: "Método não permitido" }, 405);
+  if (segredoTexto().length < 10) return json({ erro: "Área do cliente em manutenção. Fale com a gente no WhatsApp." }, 503);
   let b = {};
   try { b = JSON.parse((await req.text()).slice(0, 10000) || "{}"); } catch { return json({ erro: "Pedido inválido" }, 400); }
   const ip = (context && context.ip) || "sem-ip";

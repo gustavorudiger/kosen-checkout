@@ -43,7 +43,7 @@ export default async (req) => {
     const itens = Array.isArray(body.itens) ? body.itens.slice(0, 30) : [];
     const soTeste = itens.length && itens.every(i => Number(i.id) === 999);
     const opcoes = soTeste ? [] : await cotarFrete(cliente.cep, itens);   // frete recalculado aqui
-    ped = calcPedido(itens, opcoes, limpa(body.frete, 40), metodo);
+    ped = calcPedido(itens, opcoes, limpa(body.frete, 40), metodo, cliente.cep);   // CEP decide o frete grátis (Sul/Sudeste)
   } catch (e) {
     // calcPedido só gera mensagens pensadas para a cliente (produto/numeração indisponível etc.)
     return json({ erro: String(e.message || "Não foi possível montar o pedido").slice(0, 120) }, 400);

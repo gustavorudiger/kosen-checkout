@@ -13,7 +13,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 
 // Modelo de e-mail com a marca da loja (HTML simples + rodapé com os dados da empresa).
 // E-mails com marca, texto completo e dados de contato caem menos no spam do que mensagens curtas só com código.
-export const RODAPE_TEXTO = "Kosen Sneakers · CNPJ 66.966.835/0001-09\nWhatsApp (46) 99936-8728 · usekosen@gmail.com\nhttps://usekosen.com.br";
+export const RODAPE_TEXTO = "Kosen Sneakers · CNPJ 66.966.835/0001-09\nWhatsApp (46) 99141-5799 · usekosen@gmail.com\nhttps://usekosen.com.br";
 export function modeloEmail(titulo, corpoHtml) {
   return `<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#f5f2ec">
 <div style="max-width:520px;margin:0 auto;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a">
@@ -24,7 +24,7 @@ export function modeloEmail(titulo, corpoHtml) {
   </div>
   <div style="text-align:center;font-size:12px;color:#7a756c;line-height:1.6;padding:18px 8px 0">
     Kosen Sneakers · CNPJ 66.966.835/0001-09<br>
-    WhatsApp (46) 99936-8728 · <a href="mailto:usekosen@gmail.com" style="color:#7a756c">usekosen@gmail.com</a><br>
+    WhatsApp (46) 99141-5799 · <a href="mailto:usekosen@gmail.com" style="color:#7a756c">usekosen@gmail.com</a><br>
     <a href="https://usekosen.com.br" style="color:#7a756c">usekosen.com.br</a>
   </div>
 </div></body></html>`;

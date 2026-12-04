@@ -18,15 +18,15 @@ CHAVES — Netlify > kosen-checkout > Project configuration > Environment variab
   GMAIL_USER           usekosen@gmail.com
   GMAIL_APP_PASSWORD   Senha de app do Google (16 letras)
   AVISO_EMAIL          (opcional) e-mail que recebe os avisos de venda; vazio = GMAIL_USER
-  CALLMEBOT_PHONE      5546999368728
+  CALLMEBOT_PHONE      5546999368728   (número que RECEBE o aviso de venda)
   CALLMEBOT_APIKEY     chave que o CallMeBot manda no WhatsApp
-  SESSION_SECRET       (recomendado) texto longo aleatório que protege o login das clientes
+  SESSION_SECRET       (OBRIGATÓRIO na prática) texto longo aleatório que protege o login das clientes
 Nunca coloque chaves dentro dos arquivos do site. Depois de mudar uma chave:
 Deploys > Trigger deploy > Deploy project.
 
 WEBHOOK DO MERCADO PAGO (obrigatório para o site saber que a venda foi paga)
   URL: https://usekosen.com.br/api/mp-webhook     Evento: Pagamentos
 
-ITEM DE TESTE de R$ 10: abra o site com /?teste no fim do endereço.
+ITEM DE TESTE: foi retirado do catálogo em 01/12 (não existe mais).
 Ao mudar o catalogo.js, troque o v= no fim do index.html (ex.: v=2026-11-28a).
 
