@@ -325,6 +325,156 @@
     .logo .bf{display:none}
     .gen h3{font-size:36px}
   }
+
+  /* ============ NOVO VISUAL (estilo loja grande) ============ */
+  :root{--acc:#e0352b;--acc2:#b8241b;--bg:#f4f4f4}
+  body{background:var(--bg)}
+  .topbar{background:#191919}
+  header.hd{position:sticky;top:0;z-index:40;background:#0d0d0d;color:#fff;border:0;backdrop-filter:none}
+  .hd .row1{display:flex;align-items:center;gap:22px;height:84px}
+  .hd .logo .tagmini{background:#fff;color:#0d0d0d}
+  .hd .sbox{flex:1;display:flex;max-width:640px;margin:0 auto;height:46px;background:#fff;border-radius:8px;overflow:hidden}
+  .hd .sbox input{flex:1;border:0;outline:0;padding:0 16px;font:inherit;font-size:15px;color:var(--ink);min-width:0;background:#fff}
+  .hd .sbox button{width:56px;background:var(--acc);color:#fff;display:grid;place-items:center}
+  .hd .sbox button:hover{background:var(--acc2)}
+  .hd .acts{display:flex;align-items:center;gap:22px}
+  .hd .act{display:flex;align-items:center;gap:10px;color:#fff;text-align:left;position:relative}
+  .hd .act small{display:block;font-size:11.5px;color:#bdbdbd;line-height:1.2}
+  .hd .act b{display:block;font-size:14px;font-weight:700;line-height:1.2}
+  .hd .act .ico{position:relative;display:grid;place-items:center}
+  .hd .act .badge-count{top:-8px;right:-10px;background:var(--acc);color:#fff}
+  .hd .act .dot-on{top:-2px;right:-2px}
+  .hd .act:hover b{color:var(--acc)}
+  .hd .burger{display:none;color:#fff}
+  .hd .row2{border-top:1px solid #222}
+  .hd nav.menu{justify-content:center;gap:34px;height:46px;align-items:center;font-size:14px;font-weight:600;display:flex}
+  .hd nav.menu a{color:#e9e9e9}
+  .hd nav.menu a:hover{color:#fff}
+  .hd nav.menu a::after{background:var(--acc)}
+  .hd .grad{height:3px;background:linear-gradient(90deg,#e0352b,#f39a1f,#f5d21b,#3fb950,#1f8fe0,#8a4fe0,#e0352b)}
+  .hd .row3{display:none}
+
+  /* Banner largo */
+  .bn{margin-top:22px;border-radius:18px;overflow:hidden;background:#0d0d0d;color:#fff;display:grid;grid-template-columns:1fr 1.15fr;min-height:420px;position:relative}
+  .bn-copy{padding:56px 52px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+  .bn-copy .eyebrow{background:var(--acc);color:#fff}
+  .bn h1{font-weight:800;font-size:clamp(34px,4.8vw,64px);line-height:1;letter-spacing:-.04em;margin-bottom:16px}
+  .bn h1 em{font-style:normal;color:var(--acc)}
+  .bn p{color:#c9c9c9;font-size:16.5px;line-height:1.55;max-width:440px;margin-bottom:28px}
+  .bn .btn{background:var(--acc);color:#fff;border-radius:8px}
+  .bn .btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+  .bn-art{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:18px;height:440px}
+  .bn-art div{border-radius:14px;overflow:hidden;background:#222}
+  .bn-art div:first-child{grid-row:1/3}
+  .bn-art img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* Faixa de confiança */
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:14px;margin-top:18px;border:1px solid #e6e6e6}
+  .trust .perk{background:none;border:0;border-radius:0;border-right:1px solid #ececec;padding:20px 22px}
+  .trust .perk:last-child{border-right:0}
+  .trust .perk svg{color:var(--acc)}
+
+  /* Títulos de seção */
+  section{margin-top:56px}
+  .stt{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .stt h2{font-size:26px;font-weight:800;letter-spacing:-.02em;position:relative;padding-bottom:10px}
+  .stt h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:2px;background:var(--acc)}
+  .stt .vt{font-size:14px;font-weight:700;color:var(--acc);white-space:nowrap}
+  .stt .vt:hover{text-decoration:underline}
+  .sec-title h2{font-size:26px;letter-spacing:-.02em;position:relative;padding-bottom:10px}
+  .sec-title h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:2px;background:var(--acc)}
+
+  /* Categorias (marcas) */
+  .marcas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+  .marca{background:#fff;border:1px solid #e6e6e6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer}
+  .marca:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08);border-color:var(--acc)}
+  .marca .mf{aspect-ratio:1;background:var(--soft);overflow:hidden}
+  .marca .mf img{width:100%;height:100%;object-fit:cover;display:block}
+  .marca b{font-size:15px;font-weight:800;padding:10px 12px 2px;letter-spacing:-.01em}
+  .marca small{font-size:12px;color:var(--mute);padding:0 12px 12px}
+  .gens2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .g2{position:relative;border-radius:14px;overflow:hidden;height:170px;background:#0d0d0d;color:#fff;display:flex;align-items:flex-end;padding:22px;cursor:pointer}
+  .g2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform .4s}
+  .g2:hover img{transform:scale(1.05)}
+  .g2 div{position:relative}
+  .g2 h3{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .g2 span{font-size:13px;font-weight:600;color:#ddd}
+
+  /* Vitrines por marca */
+  .vit{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*14px)/5);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+  .vit .mc{scroll-snap-align:start}
+  .mc{background:#fff;border:1px solid #e6e6e6;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .2s}
+  .mc:hover{box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  .mc .mf{aspect-ratio:1/1.05;background:var(--soft);overflow:hidden;position:relative}
+  .mc .mf img,.mc .mf svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .mc:hover .mf img{transform:scale(1.05)}
+  .mc .tx{padding:12px 14px 14px}
+  .mc h4{font-size:14px;font-weight:600;line-height:1.3;height:36px;overflow:hidden;margin-bottom:8px}
+
+  /* Preço no estilo da referência */
+  .price .por{display:block;font-size:12px;color:var(--mute)}
+  .price .val{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .price .val s{font-size:13px;color:var(--mute);font-weight:500;margin-right:6px}
+  .price .parc{font-size:12.5px;color:var(--mute)}
+  .price .pixl{font-size:13px;font-weight:700;color:var(--ok);margin-top:2px}
+
+  /* Cards da grade */
+  .card{background:#fff;border:1px solid #e6e6e6;border-radius:14px;padding:10px 10px 14px}
+  .card .img{border-radius:10px;margin-bottom:12px}
+  .card h3{padding:0 4px}
+  .card .price,.card .sizes,.card .hint{padding:0 4px}
+  .buy{border-radius:8px;background:var(--acc);color:#fff}
+  .buy:hover{background:var(--acc2)}
+  .tag.new{background:var(--acc);color:#fff}
+  .filters{border-color:#e6e6e6}
+  .chip.on,.tab.on{background:var(--ink)}
+  .more button{border-color:var(--acc);color:var(--acc);border-radius:8px}
+  .more button:hover{background:var(--acc);color:#fff}
+  .promo{border-radius:18px;background:#0d0d0d}
+  .promo .btn{background:var(--acc);color:#fff;border-radius:8px}
+  .promo .big{color:var(--acc)}
+  footer{background:#0d0d0d;border-top:3px solid var(--acc)}
+  .checkout{background:var(--acc)}
+  .cbtn{border-radius:10px}
+
+  /* Login social */
+  .csocial{display:grid;gap:8px;margin-bottom:4px}
+  .sbtn{height:46px;border:1px solid #d6d6d6;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:14.5px;color:#1f1f1f;width:100%}
+  .sbtn:hover{background:#f6f6f6}
+  .sbtn.apple{background:#000;color:#fff;border-color:#000}
+  .sbtn.apple:hover{background:#222}
+  .sbtn[disabled]{opacity:.6;cursor:wait}
+  #gBtn{display:flex;justify-content:center;min-height:44px}
+  .ou{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:6px 0 2px}
+  .ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  @media (max-width:1100px){ .marcas{grid-template-columns:repeat(4,minmax(0,1fr))} .vit{grid-auto-columns:calc((100% - 3*14px)/4)} }
+  @media (max-width:900px){
+    .hd .row1{height:64px;gap:10px}
+    .hd .burger{display:grid}
+    .hd .row1 .sbox{display:none}
+    .hd .row2{display:none}
+    .hd .row3{display:block;padding:0 0 12px}
+    .hd .row3 .sbox{display:flex;max-width:none}
+    .hd .act .lbl{display:none}
+    .hd .acts{margin-left:auto;gap:16px}
+    .bn{grid-template-columns:1fr}
+    .bn-copy{padding:32px 24px;order:2}
+    .bn-art{height:300px;order:1;padding:12px 12px 0}
+    .trust{grid-template-columns:1fr 1fr}
+    .trust .perk:nth-child(2){border-right:0}
+    .trust .perk:nth-child(-n+2){border-bottom:1px solid #ececec}
+    .vit{grid-auto-columns:calc((100% - 2*12px)/2.4);gap:12px}
+  }
+  @media (max-width:600px){
+    .marcas{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .marca b{font-size:13px;padding:8px 8px 0}.marca small{padding:0 8px 8px;font-size:11px}
+    .g2{height:130px;padding:16px}.g2 h3{font-size:24px}
+    .stt h2,.sec-title h2{font-size:22px}
+    .trust .perk{padding:14px;flex-direction:column;align-items:flex-start;gap:6px}
+    .card{padding:6px 6px 10px}
+    .price .val{font-size:17px}
+  }
 </style>
 </head>
 <body>
@@ -333,34 +483,49 @@
 <div class="topbar"><div class="track" id="track"></div></div>
 
 <!-- CABEÇALHO -->
-<header>
-  <div class="wrap head">
+<header class="hd">
+  <div class="wrap row1">
     <button class="icon-btn burger" onclick="toggleMenu(true)" aria-label="Menu">
       <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
     </button>
-    <a href="#" class="logo" onclick="go('','lanc')">
+    <a href="#" class="logo" onclick="limpaTudo();window.scrollTo({top:0,behavior:'smooth'});return false">
       <span class="tagmini"><b>kosen</b><small>SNEAKERS</small></span>
     </a>
-    <nav class="menu">
-      <a href="#produtos" onclick="go('','lanc')">Lançamentos</a>
-      <a href="#produtos" onclick="go('F','all')">Feminino</a>
-      <a href="#produtos" onclick="go('M','all')">Masculino</a>
-      <a href="#produtos" onclick="go('','all')">Todos os tênis</a>
-    </nav>
-    <div class="icons">
-      <button class="icon-btn" aria-label="Buscar" onclick="const b=document.getElementById('busca');b.focus({preventScroll:true});b.scrollIntoView({behavior:'smooth',block:'center'})">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+    <form class="sbox" role="search" onsubmit="buscar(this.q.value);return false">
+      <input id="busca" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="O que você está procurando?" oninput="buscaViva(this.value)">
+      <button aria-label="Buscar"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg></button>
+    </form>
+    <div class="acts">
+      <button class="act" onclick="abrirConta()" aria-label="Minha conta">
+        <span class="ico"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6"/></svg><span class="dot-on" id="contaDot"></span></span>
+        <span class="lbl"><small id="contaL1">Entrar / Criar conta</small><b id="contaL2">Minha conta ▾</b></span>
       </button>
-      <button class="icon-btn" aria-label="Minha conta" onclick="abrirConta()">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="7" r="4"/><path d="M3 18c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>
-        <span class="dot-on" id="contaDot"></span>
-      </button>
-      <button class="icon-btn" aria-label="Carrinho" onclick="openCart()">
-        <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h13l-1 11H5z"/><path d="M7.5 7V5.5a3 3 0 0 1 6 0V7"/></svg>
-        <span class="badge-count" id="count">0</span>
+      <button class="act" onclick="openCart()" aria-label="Carrinho">
+        <span class="lbl"><b>Carrinho</b></span>
+        <span class="ico"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="badge-count" id="count">0</span></span>
       </button>
     </div>
   </div>
+  <div class="wrap row3">
+    <form class="sbox" role="search" onsubmit="buscar(this.q.value);return false">
+      <input name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="O que você está procurando?" oninput="buscaViva(this.value)">
+      <button aria-label="Buscar"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg></button>
+    </form>
+  </div>
+  <div class="row2">
+    <nav class="menu wrap">
+      <a href="#" onclick="limpaTudo();window.scrollTo({top:0,behavior:'smooth'});return false">☰ Início</a>
+      <a href="#produtos" onclick="go('','lanc')">Lançamentos</a>
+      <a href="#produtos" onclick="go('F','all')">Feminino</a>
+      <a href="#produtos" onclick="go('M','all')">Masculino</a>
+      <a href="#categorias">Marcas</a>
+      <a href="#produtos" onclick="go('','all')">Todos os tênis</a>
+      <a href="#guia">Guia de numeração</a>
+      <a href="#politicas">Trocas e entrega</a>
+      <a class="wa-link" href="#" target="_blank" rel="noopener">Contato</a>
+    </nav>
+  </div>
+  <div class="grad"></div>
 </header>
 
 <div class="mnav" id="mnav">
@@ -372,68 +537,62 @@
   <a href="#produtos" onclick="go('F','all');toggleMenu(false)">Feminino</a>
   <a href="#produtos" onclick="go('M','all');toggleMenu(false)">Masculino</a>
   <a href="#produtos" onclick="go('','all');toggleMenu(false)">Todos os tênis</a>
+  <a href="#categorias" onclick="toggleMenu(false)">Marcas</a>
+  <a href="#" onclick="toggleMenu(false);abrirConta();return false">Minha conta</a>
   <a href="#guia" onclick="toggleMenu(false)">Guia de numeração</a>
+  <a href="#politicas" onclick="toggleMenu(false)">Trocas e entrega</a>
+  <a class="wa-link" href="#" target="_blank" rel="noopener">Contato pelo WhatsApp</a>
 </div>
 
 <main class="wrap">
 
   <!-- BANNER -->
-  <div class="hero">
-    <div class="hero-copy">
+  <div class="bn">
+    <div class="bn-copy">
       <span class="eyebrow">10% OFF NO PIX · 3X SEM JUROS</span>
       <h1>O tênis certo<br><em>muda o seu dia.</em></h1>
-      <p>Tênis femininos confortáveis e cheios de estilo — do casual ao plataforma. Do 34 ao 45, com troca fácil.</p>
+      <p>Tênis femininos e masculinos das marcas que você ama, com envio em até 24h úteis e troca fácil.</p>
       <div class="btns">
-        <a href="#produtos" class="btn" onclick="go('F','all')">Comprar feminino →</a>
-        <a href="#produtos" class="btn ghost" onclick="go('M','all')">Masculino</a>
+        <a href="#produtos" class="btn" onclick="go('','lanc')">Ver lançamentos →</a>
+        <a href="#categorias" class="btn ghost">Comprar por marca</a>
       </div>
     </div>
-    <div class="hero-art">
-      <div class="circle"></div>
-      <div class="shoe" id="heroShoe"></div>
-      <div class="string"></div>
-      <img class="hang" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAHvAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6hJpjNilY1XlfFc5qK8mKgeb3rP1vVrDSdPm1HU72Cys4F3SzzuERB7k14T4y/aZ8PWM72/hrR7rWSpx9omf7PCfoMFyPwFUlcTdj6DM/vTfP96+SJf2nvFhcmPw1oSr2DPMT+e4U3/hp3xf/ANC7oH/fU3/xVPkYuZH1z5/vR5/vXyN/w074v/6F3QP++pv/AIqj/hp3xf8A9C7oH/fU3/xVPlY+ZH1z5/vR5/vXyN/w074v/wChd0D/AL6m/wDiqP8Ahp3xf/0Lugf99Tf/ABVHKw5kfXPn+9Hn+9fI3/DTvi//AKF3QP8Avqb/AOKo/wCGnfF//Qu6B/31N/8AFUcrDmR9c+f70ef718jf8NO+L/8AoXdA/wC+pv8A4qj/AIad8X/9C7oH/fU3/wAVRysOZH1z5/vR5/vXyN/w074v/wChd0D/AL6m/wDiqP8Ahp3xf/0Lugf99Tf/ABVHKw5kfXPn+9Hn+9fI3/DTvi//AKF3QP8Avqb/AOKo/wCGnfF//Qu6B/31N/8AFUcrDmR9c+f70ef718jf8NO+L/8AoXdA/wC+pv8A4qj/AIad8X/9C7oH/fU3/wAVRysOZH1z5/vR5/vXyN/w074v/wChd0D/AL6m/wDiqP8Ahp3xf/0Lugf99Tf/ABVHKw5kfXPn+9Hn+9fI3/DTvi//AKF3QP8Avqb/AOKo/wCGnfF//Qu6B/31N/8AFUcrDmR9c+f70ef718jf8NO+L/8AoXdA/wC+pv8A4qj/AIad8X/9C7oH/fU3/wAVRysOZH1z5/vR5/vXyN/w074v/wChd0D/AL6m/wDiqP8Ahp3xf/0Lugf99Tf/ABVHKw5kfXPn+9Hn+9fI3/DTvi//AKF3QP8Avqb/AOKo/wCGnfF//Qu6B/31N/8AFUcrDmR9c+f70ef718jf8NO+L/8AoXdA/wC+pv8A4qj/AIad8X/9C7oH/fU3/wAVRysOZH1z5/vR5/vXyN/w074v/wChd0D/AL6m/wDiqP8Ahp3xf/0Lugf99Tf/ABVHKw5kfXPn+9Hn+9fI3/DTvi//AKF3QP8Avqb/AOKo/wCGnfF//Qu6B/31N/8AFUcrDmR9c+f70ef718jf8NO+L/8AoXdA/wC+pv8A4qj/AIad8X/9C7oH/fU3/wAVRysOZH1z5/vR5/vXyN/w074v/wChd0D/AL6m/wDiqP8Ahp3xf/0Lugf99Tf/ABVHKw5kfXYn96ek3vXyHF+094sDgyeGtCZe4V5gfz3Gu28G/tM+Hr6dLfxLo91oxY4+0Qv9ohH1GA4H4GlysOZH0akmamVs1haJq1hq2nw6jpl7Be2c67op4HDo49iK1onzUDLQNFNU0UANkPFZGvanZ6Tpd1qmo3C29naRNNPK3REUZJrVlPFfOv7aniWWw8JaX4Zt5CrarO01xg9YYsYX6F2H/fNUldibseEfGX4l6t8RNeaWV5LbR4HP2Gx3cIP77/3pD3PboPfgqKK2MwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA734NfEvVvh3ryyxPJc6PO4+3WO7hx/fT+7IOx79D7fdmg6nZ6tpdrqmnXC3FndxLNBKvR0YZBr81q+tP2K/Est/4S1TwzcSFjpU6zW+T0hlzlfoHU/wDfVRNdSos+jIzxRTYjxRWZYk3SvkD9t52Pj3QIyflXSWIHuZmz/IV9fzdK+Pv23f8AkoWhf9gg/wDo96qG5MtjwOiiitSAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiup8BfDzxj45nZPDOhz3kUbbZLliI4Iz6NI2Bn2GT7UActRXuf8Awy38SPs3mfbPDvmY/wBV9sfP0z5eP1rzXx78PPGPgadU8TaHPZxSNtjuVIkgkPosi5GfY4PtSumOxy1FFFMQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXv37ELsPHuvx5+VtJUke4mXH8zXgNe+fsRf8AJQdd/wCwQP8A0elKWw1ufYMPSiiHpRWBoE3Svj79t3/koWhf9gg/+j3r7Bm6V8fftu/8lC0L/sEH/wBHvVw3JlseB0UUVqQFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB6H8APh2/xH8eR6ZcNJFpNmn2nUZUOG8sHART2ZzxnsMntX3vo+mafo+l2+l6VZwWVjbIEhghXaiL7D+vU968A/YUsoE8EeI9RCjz5tTSFj32JECB+btX0VWU3qXFBVTWNM0/WNLuNL1WzgvbG5QpNBMu5HX3H9eo7VboqCj8/fj/8ADt/hx48k0y3aSXSbxPtOnSuct5ZOCjHuyHjPcYPevPK+u/267KB/BHh3USo8+HU3hU99jxEkfmi18iVtF3Rm9woooqhBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV75+xF/yULXf+wQP/R6V4HXvn7EX/JQtd/7BA/9HpUy2Gtz7Bh6UUQ9KKxZoE3Svj79t3/koWhf9gg/+j3r7Bm6V8fftu/8lC0L/sEH/wBHvVw3JlseB0UUVqQFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB9H/sP+Lrew17V/Bt5KIzqYW6stx+9LGCHQe5TBH+4a+tq/MCwu7qwvoL6xuJba6t5Flhmiba8bqchgexBr6w+FX7TujXdjDp/xAik0++QBTqNvCXgm/wBp0X5o29cAj6dKznHqikz6Porhf+Fw/C37N9o/4T3QtmM4+0Hd/wB84z+leVfFX9p3RrSxm0/4fxSahfOCo1G4hKQQ/wC0iN80jemQB9elQotlXRzH7cHi63v9e0jwbZyiQ6YGu73afuyyABEPuEyT/vivnCpr+7ur++nvr64lubq4kaWaaVtzyOxyWJ7kmoa2SsiG7hRRRTEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXvn7EX/ACULXf8AsED/ANHpXgde+fsRf8lC13/sED/0elTLYa3PsGHpRRD0orFmgTdK+Pv23f8AkoWhf9gg/wDo96+wZulfH37bv/JQtC/7BB/9HvVw3JlseB0UUVqQFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAGT6miiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr3z9iL/AJKFrv8A2CB/6PSvA698/Yi/5KFrv/YIH/o9KmWw1ufYMPSiiHpRWLNAm6V8fftu/wDJQtC/7BB/9HvX2DN0r4+/bd/5KFoX/YIP/o96uG5MtjwOiiitSAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK98/Yi/5KFrv/AGCB/wCj0rwOvfP2Iv8AkoWu/wDYIH/o9KmWw1ufYMPSiiHpRWLNAm6V8fftu/8AJQtC/wCwQf8A0e9fYM3Svj79t3/koWhf9gg/+j3q4bky2PA6KKK1ICiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr3z9iL/koWu/9ggf+j0rwOvfP2Iv+Sha7/wBggf8Ao9KmWw1ufYMPSiiHpRWLNAm6V8fftu/8lC0L/sEH/wBHvX2DN0r4+/bd/wCShaF/2CD/AOj3q4bky2PA6KKK1ICiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr3z9iL/koWu/9ggf+j0rwOvfP2Iv+Sha7/2CB/6PSplsNbn2DD0ooh6UVizQJulfH37bv/JQtC/7BB/9HvX2DN0r4+/bd/5KFoX/AGCD/wCj3q4bky2PA6KKK1ICiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr3z9iL/AJKFrv8A2CB/6PSvA698/Yi/5KFrv/YIH/o9KmWw1ufYMPSiiHpRWLNAm6V8fftu/wDJQtC/7BB/9HvX2DN0r4+/bd/5KFoX/YIP/o96uG5MtjwOiiitSAooooAKKKKACiiigAooooAKKKKAChQWYKBkk4A96Kktv+PmH/rov8xQB0Xi74f+NvCNhDf+JvDGo6TazS+VFLcooV3wTtGCecAn8K5mvs79vEAfC7w/gf8AMZH/AKTyV8Y0k7gdP4U+H3jfxXpsup+G/DGo6rZwymKSa3RSquACVOSOcEH8a5ivtH9hkA/BzXcj/mLz/wDpPHXxe33j9aLgJXUeCPh7428a7z4X8N3+pRI2150QLCp9DIxC59s5qj4D0VPEfjfQvD8khiTUtQgtXcdVV3AJHvjNfYv7SHxKufgz4b8PeGPA2lWNo1zFILdpYd8VrDEVXCp0ZyW6n3JyTQwPmzWPgJ8XNLtGup/Bd3PGoy32SaKdgP8AdRi35A15rLHJFK8UqPHIjFXR1IZSOoIPIPtXvHgz9qT4hafrlvJ4lksNZ0syAXMQs0hlVM8sjpj5gOQCCDjFdn+3P4O0j+y9I+IOmwxx3dzcLZ3roMfaEaMvFIw/vDaRnqQRnoKLgfKVdD4O8EeLvGK3TeFvD1/q4tCouDbKD5ZbO3OSOuD+Vc9X1j/wT6UNB4yBHWWyH6S0MDw//hSfxa/6J9rn/ftP/iqbL8FvivFE8sngDW1RFLMxjTAA5J+9Xqfi/wDag+IOkeLdY0m20zw20Flfz20RktZCxVJGUEkSdcAVj3P7VfxFuLaWB9L8MhZUZGItJc4IIP8Ay096NQPBRyMiikAwAPSlpgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFe+fsRf8lC13/sED/0eleB175+xF/yULXf+wQP/R6VMthrc+wYelFEPSisWaBN0r4+/bd/5KFoX/YIP/o96+wZulfH37bv/JQtC/7BB/8AR71cNyZbHgdFFFakBRRRQAUUUUAFFFFABRRRQAUUUUAFSW3/AB8w/wDXRf5io6dG4jkWRuiMGP0BzQB9mft5f8kt8P8A/YZH/pPJXxjX2p+25bS6r8FNH1ayUzWtvqMFxI68hY5YWVW+mWUZ9xXxXg5xSQM+0f2Gf+SN67/2F5//AEnjr4vb7x+tfav7GUEmkfAPVdWv1MNrcX13dxu3AMSQqpb6ZRufavigNuAb15oW4y5ouo3ej6xZatYSCO7sriO4gYjIDowZfwyK+zYvGPwc/aA8L2el+LLiHSNai+dLea5FvNbykAMYJW+V0PoeuBlcivln4I6Bovin4q6B4d8QmYadqFw0EvlS+W5YxsUAbt8wWus/am+GukfDjxfpdn4ftrxdJv7DzVa5mMpaZXYOAxHYbDj3oYj0jxX+yHP5D3HhLxjFcKwJSHUrfaG9hLHkfjtryD4xXnxc0povB/xH1PVnt4is1tBcSK8EgQFVkjZRhgASOvGeQK5vwd488Y+Dblbrw34j1DT/AC/mMSzFoGA7NG2VI/CvrT9qYReI/wBmPT/Emr2Udrqi/YLyNCMGGWYKJEGeQCGPHsPSgZ8UV9Y/8E+jiDxkfSWyP6S18nV9Zf8ABPj/AFXjH/rtZfyloewkX/En7Jg1rxHqesf8JxND9vvJrryxpW7Z5jltufM5xnGa4z4mfswL4M8A614q/wCEylvf7MtjP9nOmeWJMEDG7zDjr6GvHviPqurJ8RPEqJqmoqq6vdhVW6kAA85+AM1z02papNE0U2pX8sbDDI9zIysPcE4NCuBTPBxRRRTAKKKKACiiigAooooAKKKKACiiigAooooAK98/Yi/5KFrv/YIH/o9K8Dr3z9iL/koWu/8AYIH/AKPSplsNbn2DD0ooh6UVizQJulfH37bv/JQtC/7BB/8AR719gzdK+Pv23f8AkoWhf9gg/wDo96uG5MtjwOiiitSAooooAKKKKACiiigAooooAKKKKACiiigD6a+Av7QGg2Xg6PwF8TLZp9Nih+zQXpg+0RtB0EU8fJIA4DAHjAI4zXT/ANi/siLP/an9paIVzv8As/8AaFyY/p5XX8K+PqMn1NKwH0v8f/2gNE1TwjJ4D+G9s8GlyxC2ubzyPITyB/yxhj6hSOCxA4yAOc180UUUwJ9Pu7rT7+3v7Kd7e6tpVmhlQ4aN1IKsPcECvrbw78c/hb8SvCUOgfF7Trezu0wXkmhdraSQDHmxunzQsfTjHqRXyFRRYD6+srL9krwtdprMWpabqE0BEkUT3Vxe4YcjEWCCf96vKv2lPjc/xMlt9F0W1nsvDlnL5wE+BLdygECRwOFUAnavPUk84A8WyfWilYAr6E/Y8+I/g3wBD4mHizWP7Oa9e2Nt/o8ku/YJN33FOMbh19a+e6KYH2Jf+I/2SL++uL68tdInubmVpppG068y7sSWY8dSSTVeXWP2QjG+zT9G3bTt/wCJdedccdq+Q6KVgFfG9tvTJx9KSiimAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV75+xF/yULXf+wQP/R6V4HXvn7EX/JQtd/7BA/9HpUy2Gtz7Bh6UUQ9KKxZoE3Svj79t3/koWhf9gg/+j3r7Bm6V8fftu/8lC0L/sEH/wBHvVw3JlseB0UUVqQFFFFABRRX0L+xt4A8H+OT4p/4SzQ4dU+xC1+z+ZI6+Xv83djaw67R19KAPnrB9KK/QHWPgL8IoNHvp4vBVmkkdrK6MLifhghIP3/UV+fkZJjQnqVBP5Uk7gOooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFe+fsRf8lC13/sED/wBHpXgde+fsRf8AJQtd/wCwQP8A0elTLYa3PsGHpRRD0orFmgTdK+Pv23f+ShaF/wBgg/8Ao96+wZulfH37bv8AyULQv+wQf/R71cNyZbHgdFFFakBRRRQAV9Wf8E/PveNPpZf+1q+U6+rP+Cfn3vGn0sv/AGtSewI+oNf/AOQBqX/XnP8A+i2r8sYv9Sn+6P5V+p2v/wDIA1L/AK85/wD0W1fljF/qU/3R/KhDY6itTwp4f1fxT4hs9A0Kze81C8k2RRr+rMeygckngAV76P2Q/F+OfGHh4HviCc/0piPm6ivbPiV+z1qHw/8AC0/iHxB440BIEOyGGOCYy3EhHEaAjkn8gOTxXidABRXoXwt+Dnjr4iKLrRNNW30vdtOo3rGKD328FpCP9kH6ivc9E/Y/sVhU6345unlI+ZbGxVVH0LsSfyFK4HyVRX19qP7IGgvEf7O8b6tDLjj7RZxSLn32lTXkXxL/AGdfiD4NtZtRt4IPEOmRAs8+nBjJGo7vCfmA913Ci4Hj1FH0opgFFb3gXwd4k8b64ujeGNLlv7sjc+3CxxJ/fkc8IvufwzX0T4Y/ZCuXt0k8TeM44JSMtBptp5gX23yEZ/BaLgfLFFfYlz+yD4YaIi28Z65HJ2aS1hdfyGP515j8R/2YPHPhq0l1DQbi38T2cQLPHbRmO6VR38ok7/8AgJJ9qVwPCaKVlZWKspVlJBBGCCOoNJTAKKu6JpOp65qsGlaNYXOoX9w22G3t4y7ufYDt6noO9fQngn9kvxNqFvHc+K/EFlom4ZNrbR/apl9mbIQH6FqLgfN1FfYv/DIXhXycf8Jlr3mf3vs0GPy/+vXDeOv2T/FWl20l34U1u019UGfsssf2a4b2XJKMfbK0rgfOdFWNTsb3TNQn0/UbSezvLdzHNBPGUkjYdQynkGq9MAor2f4U/s8+IfiH4KtvFOn+ItIsbe4lliWG4ilZwY2KkkqMc4pfir+zx4h+Hvgq68U6h4i0i+t7aSKNobeKVXJkcKMFhjvRcDxeivVPhF8CPGvxFsl1W1FtpGjMSEvr3dibHXy0UbnA9eB716zH+x7+5/efEH97j+HSvlz+MmaVwPlKivbviP8As0ePvCtlLqWmPa+JbGJS0n2FWW4RR1Jiblh/ukn2rxE0wCiiigAooooAK98/Yi/5KFrv/YIH/o9K8Dr3z9iL/koWu/8AYIH/AKPSplsNbn2DD0ooh6UVizQJulfH37bv/JQtC/7BB/8AR719gzdK+Pv23f8AkoWhf9gg/wDo96uG5MtjwOiiitSAooooAK+rP+Cfn3vGn0sv/a1fKdfVn/BPz73jT6WX/tak9gR9Qa//AMgDUv8Arzn/APRbV+XWi2F7ql7Z6bptrNd3t0yRQQRLueR24CgetfqTq0MlzpV5bRYMk1vLGmTgbmQgfqa8X/Zk+B0fw5s/7d8RrbXXiiZDGvltvjsouhVG7u38TenyjvlJjNr9nP4QWXwy8PG4vRDc+Jr6MfbrleRCvXyIz/dB6n+IjPQCu58feLtD8D+F7rxF4guvIs7cYCrzJM5+7Gg/ic9h9ScAGpvGfibRfCHhu78Qa/eLaWFquXc8sxP3UQfxOx4AHX86/Pz43fFDWvif4oOoXu610y2LLp2nhsrbof4j/ekb+JvwHAo3ArfGH4j658S/FT6xqzeTbRZjsbFGzHaxZ6D1Y8Fm7n2AFdp+yt8JYviJ4ln1bXYmbw5pLr58eSPtcx5WHP8AdA+ZsdsD+KvFvrX6IfsxaBF4e+B3hqBIws17bf2hcHHLSTHfk/Rdg/CmxHottBBa20VtbQxwQQoEjjjUKiKOiqBwAPQVxnjz4s/D3wRdmy8ReJbaC+Ay1pCrTzr/ALyIDt/4Fisf9pzx7d/D/wCFlzqGly+Vq1/MtjYydTEzAlpB7qqkj3Ir8+J5ZZ55J55ZJZZWLySOxZnY8liTySfU0khn6FeF/jz8KfEV/HY2fiqK2uZG2xpfwPbBz2AZxtz+NemA9CD9CK/KY8jB5B6ivsf9iD4hahrmjaj4J1i5kuZdIiS40+SRtz/ZydrRknkhG249A2OwoaC5hfti/B2ytLKb4j+GLNLdVcf2zaxLhPmOBcKB05IDgcchvWvlRjtUk9AMmv1O1zS7XW9GvdGvYxJbX9vJbSqRwVdSp/nX5capZy2N9d6dLzLbSyW7Z/vIxU/qKaYM/Q79nXwRZeB/hZpNnFAi399bx3uozY+aSaRQ2CfRQQoHbB9TV/4t/FDwt8MtLt7vxDLcSTXbMtraWsYeabbjcRkgKoyMsT3A5rW+G+s2niH4f6BrVjIrwXenQOMHoQgVl+oYMD9K89/aW+DU/wAUrTTbzStUhsNX0xJI41uVJhnjcglSVyVII4OCOTkVIHN6P+1r4Eur9YNR0HX9NgY4+0ERzBfcqp3Y+ma970fUtP1jSrXVtKvIbyxu4hNb3ETZSRD0INfAuv8A7Pfxc0fex8KPqEa/x6fcxz5/4CCG/SmaX8Uvit8OPCieCLZ7jw/DHNJIpubArcrvOSqtIMBc5PA6k807Aer/ALb3w0sbKK3+I+kWyW73FwttqsaDasrsD5c4H94kbWx1yp65r5agilnnjggjeWWRgkaIMs7E4AA9SSBV/wAQa/rviG8N5r2s6hqlwT/rLu4aQj6ZOB+FeifsmaDFr3x10NbiMSQ6eJdQZSMgmJcp/wCPsp/CnsI+tP2efhRp/wAM/CcfnQxS+I72MNqV3jJUnnyEPZF6cfeIJPbHceLvE/h/wlpDat4l1e10uyU7RJO+Nzf3VA5ZvYAmtevjz9o/wF8ZPiB8Tb6+tfCWo3GiWTG20kCeEJ5Q6yAFxgu2WJIzjA7VO4z15f2m/hEbvyP7X1MLnHnHS5dn19cfhXqPhfxDofijR49X8ParaanYSHCzW77hnupHVWHoQDXwN/woL4w/9CLf/wDf+D/45XrH7Lvgb4veAPiTE2qeFr+z8PajG0OpF54jGuFJjlIDk5VgBkDOGIp2QHp37UfwktPHnhSfXdKtVXxPpkJkgdBhruJRloG9TjJQ9jx0NfBo6Zr9WQSMMOo5r83/AI+6BD4Z+MvinR7ZBHbJftNAo6LHKBIAPYb8fhTQM+vf2M/+SA6T/wBft5/6ONei+PvCOjeOPDM3hzX455NPmlilkSGXy2YxsGA3emRz7V51+xn/AMkB0n/r9vP/AEca9B+JniVPB3w/1zxQ6LIdOs3mjRujydEU+xYrUvcDN8afEb4ffDmC30/XtbstMZIlFvYQoZJVjAwu2JASq4GBnArG8L/Hv4U+ItRj06y8UpbXMrBYkvreS2DsegDONufqRX5/61qeo61q93q2rXcl5f3kpluJ5DlpHPU/T0HYYFUzggggEHqD3qrBc/VrofQivj39tf4ZWejXtv8AEDRLZILfUJ/I1SKNcKtwQSkoA6b8EN/tAHua9j/ZD8T33ib4LWJ1Kd7i60y5l08yucs6JtaPJ7kK4XP+yK1P2obCLUPgH4tSVQTBZrcoT2aORGB/Q/nSWjA/PCig9TRVCCiiigAr3z9iL/koWu/9ggf+j0rwOvfP2Iv+Sha7/wBggf8Ao9KmWw1ufYMPSiiHpRWLNAm6V8fftu/8lC0L/sEH/wBHvX2DN0r4+/bd/wCShaF/2CD/AOj3q4bky2PA6KKK1ICiiigAr6s/4J+fe8afSy/9rV8p19Wf8E/PveNPpZf+1qT2BH1bS1R18kaDqRBwRZzYP/bNq+Qv2S/je2gy2vgbxhfM2kXBC6dezvn7HI3/ACzdj/yyYngn7pPoeJsM7L9t/wAFeLdX0yy8U6dez3uh6XGRd6ai/wDHsSebkAffBGAxPKgccE4+Pq/Vh1V1ZHUMpBDKwyCD1BHcV8U/tTfA9vB11N4x8KWpPhyd83dsgz/Zzseo/wCmJPQ/wng8Yppgz58f7jfQ1+m3wrZG+GHhVo8bDo1pjH/XFK/MrvzX6B/sn+JYfEfwP0RBIGudJVtNuVzypjPyE/VChpsEcB+36kp8FeFnAPlLqkwb0yYeP5Gvjuv0b+PvgH/hY/w1vdAgeOLUI3W60+SQ4UTpnCsewYFlJ7Zz2r88tf0jVNA1efSNasLjT9Qt2Ky286bXU/1HoRwe1CBlGvf/ANhJZD8YNQdAdi6JNv8ATmWLH614FGjyzJDGjPK7BURQSzE9AAOSfYV9wfsgfC3UfA3hy91/xFbNa6zrKoq2zj57a3XlVf0dmO4jsAoPOaGI95j/ANan+8P51+YXxFZG+IXiRo8bDq93jH/XZ6/Sbxhrtp4X8K6p4ivnCW+m2sly5PcqMqPqWwB7mvzR0Cxl8T+L7HT572Gzm1a/WJ7mYEpG8r/eYDkjc1JDZ6J8BfjfrfwxkfTZrc6t4dnk8ySyMm14XPV4WPAJ7qeD7HmvrXwT8dPhh4rSNbXxNb6ddv8A8ump/wCjSA+gLfI34Ma858Lfsj+FbMq/iXxJquqyD70Vqi2sWfTPzOfzFeC/tLfDlfh58RprOws5IdAvkWfTCzF127QHj3HJLKwPXnBBo0YH6D28sN1EJraWO4jIyHiYOp/EZFVtZ0vTNbsHsNY0+01G0cYaG6hWVD+DA1+X+j6xq2jTrPpGqX2nSqch7W4eIj/vkivtD9jf4ieLPG+h65Y+KLl9ROlPCIL+RQJHDhsxuRwxG0EHrg854oaC551+0/8AAHTvDGjXHjbwRE8OmwEHUNNLFhbqTjzYiedgJGVOcZyDjIGD+wuVHxnug2Nx0S4C/XfFn9K+wfiPDb3Hw88Sw3YU276RdiTd0x5L18GfsweJYfC/xo8OX95KIrW6c2Nw7HAVZl2An2D7DQtgP0SrlL34jfD6yvJrO88beHbe5gkaOaKXUI1eNwcFWBPBB7V1RBHB4Ir4d/a9+GWqeG/Hd/4zsrSSbQNZm+0STouVtbhvvo/90MfmUng5I6ikgPrP/hZ/w1/6H7wx/wCDKL/Gj/haHw1/6H7wx/4Mov8AGvzVAyMgV6P8APhdf/E7xfHalJ4dBtGD6nexjGxe0aEjHmN2HOBknpy7Bc+4/wDhaPw2/wCh+8Mf+DKL/Gvif9qrVdK1v436vqWi6jaajZSwWoW4tZRJGxEKg4YcHBGK6f4rfsyeMPDPnah4VY+J9LXLeXEgW8iX3j6SfVOf9mvB5EeORo5EZHUlWVhgqR1BHY00B96/sZ/8kB0n/r9vP/Rxq3+12xX9n3xHg4y1qD9PtEdVP2M/+SA6T/1+3n/o41a/a9/5N98Rf79r/wClEdLqB+f5ooNFUI+2v2Ef+SQal/2HJv8A0VFXoP7Rf/JCfGv/AGCZf5ivPv2Ef+SQal/2HJv/AEVFXoP7Rf8AyQnxr/2CZf5ip6jPzkPU0UHqaKoQUUUUAFe+fsRf8lC13/sED/0eleB175+xF/yULXf+wQP/AEelTLYa3PsGHpRRD0orFmgTdK+Pv23f+ShaF/2CD/6PevsGbpXx9+27/wAlC0L/ALBB/wDR71cNyZbHgdFFFakBRRRQAV9Wf8E/PveNPpZf+1q+U67P4ZfE3xd8Oft//CK3dpb/ANoeX9o8+0Wbds3bcbun3jSYH6M6/wD8gDUv+vOf/wBFtX5YRcwoDyNg/lXst1+0r8Wbm2lt5dV0oxyo0bgaXECQwwefoa8cUAKFHQDAoSA+uv2SPjab9LX4eeLrzN2gEWj30zf65R0t3J/jA+4T1Hy9QM/Tl1bwXdrLa3UMc9vMhjlikUMjqRgqwPUEcYr8q0ZkdXRmVlIKspwQR0IPY17BZ/tK/Fy2tIbYa5YTCJAgkn02N5HwMZZv4j6nvQ0O5b/aa+Cs/wAPNUbXtBikm8K3kuE6s1hIekTn+4f4WP8AunnGcL9nX4q3Hww8XPNcpLcaDqAWPUbePllx92ZB3dcnjuCR6Vc1j9or4n6vpd1pep3miXdldxGKeCXSIikiHqCK8koEfqT4d1vSfEWjW+s6HqFvqGn3K7oriBtyt7exHcHBHcVD4k8MeG/EsKw+IdB0zVkQYQXlskhX6EjI/A1+b/gbxz4t8EXzXnhbXbvTXc5ljRg0Uv8AvxtlW/EZr2fRP2tvG9tCseq+HdB1JgOZE8y3Y/UAkfkBSsO59W+G/Angvw3c/adA8KaLplx2mt7NFkH0bGR+BroJpYoIZJppEiijUvI7sFVFHUkngD3NfHeo/teeK5YSun+ENDtZCOHluJpsfh8teS/EX4s+PvHyG38Ra9K9iTn7DbKILf8AFF+9/wACJosFz079rH412vjFx4M8J3Pm6FbyiS8vE4W9lU/KqesSnnP8RwegGfnlGZHV0dkdSGVlOCpHII96SiqEfoH+zr8XNN+JHhiC1u7mKHxRZwhb61Y4abAx58Y/iVupA+6cg8YJ9B8U+HNB8VaQ+k+ItJtNUsXO4w3CbgG7Mp6qfcEGvzBsbu6sLyG9sbme1uoWDxTQyFHjb1VhyDXtHhL9p/4naLAlvqE2m+IIkGA1/AVlx7yRlSfqQamw7n0S/wCzP8IWuvOGh6gq5z5S6pNs+nXOPxr0zwn4a0Hwnosej+HNKttMsIyWEUK4yx6sxPLMfUkmvlYftf6/5WD4G0jzMdft0uPy21yni79qD4ma3bvbac+m+HonGC1jCWmx7SSE4+oANFmB7n+2B8TdP8NeBrzwbY3SSa/rMPkyRI2WtbZvvu/oWHyqOpyT0FfDv04+nFS3lzc3t3Ld3lxNc3Mzl5ZpnLvIx6lmPJPuaippCPub9mH41WPjbRLXwx4hvEg8VWkYjUytj+0UUYDoe8mPvL1P3hnJx7jPFFPC8E8SSxSKVeN1DKw7gg8Eexr8qY3eORZI3ZHRgyspwVI6EEdD717F4J/aS+J3hu2jtLi/tdftYxhV1SIvIB6eapDn/gWaTQ7n17c/B74V3F2bub4f+HzKTkkWu0E/7oIH6V1+k6bp2kWEdhpVha2FnH/q4LaFY41+iqAK+Sl/a/8AEHlYbwPpBk9RfS7fyx/WuQ8Z/tN/EzxBayWlhNYeHoHGGOnRHzse0rkkfVQDRZhc+g/2mvjRZeAdEn0DQruObxZdx7UVCG+wIR/rX9Hx91Tznk8Dn4Sdmd2d3Z3YkszHJYnqSe5p08ss88k88ryyyMXkkdizOx6kk8k+5plNIR97fsZ/8kB0n/r9vP8A0catfte/8m++Iv8Aftf/AEojr5H8B/G74heCPDUPh3w9qFhDp8MjyIk1gkrBnbc3zHnqaf44+OfxF8Z+Gbrw5r2o6fNp10UMqRafHEx2sGGGHI5AotqO55oaKKKYj7a/YR/5JBqX/Ycm/wDRUVeg/tF/8kJ8a/8AYJl/mK+JPhz8YvHfw/0OXRfDN9YwWctw1y6zWKTMZGVVJy3OMKOK0/FXx/8AiZ4m8OX/AIf1bUtNksL+EwXCR6dGjMh6gMORStqO55YepooopiCiiigAr3z9iL/koWu/9ggf+j0rwOvfP2Iv+Sha7/2CB/6PSplsNbn2DD0ooh6UVizQJulfH37bv/JQtC/7BB/9HvX2DN0r4+/bd/5KFoX/AGCD/wCj3q4bky2PA6KKK1ICiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr3z9iL/AJKFrv8A2CB/6PSvA698/Yi/5KFrv/YIH/o9KmWw1ufYMPSiiHpRWLNAm6V8fftu/wDJQtC/7BB/9HvX2DN0r4+/bd/5KFoX/YIP/o96uG5MtjwOiiitSAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK98/Yi/5KFrv/AGCB/wCj0rwOvfP2Iv8AkoWu/wDYIH/o9KmWw1ufYMPSiiHpRWLNAm6V8fftu/8AJQtC/wCwQf8A0e9fYM3Svj79t3/koWhf9gg/+j3q4bky2PA6KKK1ICiiigAooooAKKKKACiiigApCQASegGTS0hAIIIyCMGgD0i1+BfxaurWK6t/BN9JDMiyRuJ4MMrDIP3/AEIqT/hQnxg/6EW//wC/8H/xyq1r8bfixa20Vtb+OtVjhhRY40URYVQMAfc9BUn/AAvT4vf9D9q/5Rf/ABFLUCX/AIUJ8YP+hFv/APv/AAf/AByj/hQnxg/6EW//AO/8H/xyov8Ahenxe/6H7V/yi/8AiKP+F6fF7/oftX/KL/4ijUCX/hQnxg/6EW//AO/8H/xyj/hQnxg/6EW//wC/8H/xyov+F6fF7/oftX/KL/4ij/henxe/6H7V/wAov/iKNQJf+FCfGD/oRb//AL/wf/HKP+FCfGD/AKEW/wD+/wDB/wDHKi/4Xp8Xv+h+1f8AKL/4ij/henxe/wCh+1f8ov8A4ijUCX/hQnxg/wChFv8A/v8Awf8Axyj/AIUJ8YP+hFv/APv/AAf/AByov+F6fF7/AKH7V/yi/wDiKP8Ahenxe/6H7V/yi/8AiKNQJf8AhQnxg/6EW/8A+/8AB/8AHKP+FCfGD/oRb/8A7/wf/HKi/wCF6fF7/oftX/KL/wCIo/4Xp8Xv+h+1f8ov/iKNQJf+FCfGD/oRb/8A7/wf/HKP+FCfGD/oRb//AL/wf/HKi/4Xp8Xv+h+1f8ov/iKP+F6fF7/oftX/ACi/+Io1Al/4UJ8YP+hFv/8Av/B/8co/4UJ8YP8AoRb/AP7/AMH/AMcqL/henxe/6H7V/wAov/iKP+F6fF7/AKH7V/yi/wDiKNQFuvgX8WrW1lurjwTfRwwo0kjmeDCqoyT9/wBAa83BBAI6EZFeh3Xxt+LF1bS21x461WSGZGjkRhFhlIwR9z0NeeAAAADAAwKYC0UUUAFFFFABRRRQAUUUUAFFFFABXvn7EX/JQtd/7BA/9HpXgde+fsRf8lC13/sED/0elTLYa3PsGHpRRD0orFmgTdK+Pv23f+ShaF/2CD/6PevsGbpXx9+27/yULQv+wQf/AEe9XDcmWx4HRRRWpAUUUUAFFFFABRRRQAUUUUAFFFFABRSFlDbSygnsTzS0AFFJuXONwz6Z5oBB6EH6UALRSFlX7zKPqcUAg/dYH6HNAC0UhIAySAPegEEZBBHtQAtFISB1IH1oJAIBIBPQZ60ALRSEgDJIA96QOhOA6k+gIoAdRQeOTxSBlJwGUn2NAC0UUm5d23cu70zzQAtFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFe+fsRf8lC13/sED/0eleB175+xF/yULXf+wQP/R6VMthrc+wYelFEPSisWaBN0r4+/bd/5KFoX/YIP/o96+wZulfH37bv/JQtC/7BB/8AR71cNyZbHgdFFFakBRRRQAUUUUAFFFFABRRRQAUhzg469qWkYAqVPQjBoA+mfDFxPeaT4Yh+GuneC9e8Px2FuuveH5re2Oq3E4/4+Swmw7k87CjY6cV89eKo7OLxTqsenWN3YWS3sot7W7GJoI952xuP7yjg/SvR08ffDzVr/RvEvirwpr7eJNKht42/su/ihtL1oMCN3DLvjJAG7Z1xXnfjHXbnxP4t1bxHexxxXGp3kl1JHH91C7Z2j2HSkB7vaaVpms/s76P4aTS7Aare+Fr7WLO5W3QTvPZ3hLLvA3HdEWGM/wANedftA2tnaeIPDK2VtBbpL4S0qVxFGEDO0JLMcdSe56mptA+KUWj3Hw1mh0y4f/hEYrmC8UyLi9inlZnVfTKMy/N3rF+MPi7S/GXiWyv9G02706xstKttOhhupFeTbCpUEleOhH5UAd9+zxZ6nL8MvHV3oFn4dm1qC805baXWYrcwxoxk8wbp/lBI9+TXB/GSXxM3iS2h8Ux+HEvIrQFP7DS3EJRmbG4wfKWyD15xirXw48X+FdJ8E+JPCfi3RdY1Gy1q4tJ92nXMULxmAsQCXB6lh27VznjKXwdNeQHwZpmtafaiM+emp3Uczs+eCpjUADHY96AOp+AVlaL4k1jxRqVtBc2PhnRbrUminjEkck2zy4FKng5kcHB/u0vx5tLabVfD3i6wtYLa08TaFbXrRwRCONLlB5VwoUAAfOmcD+9Vb4ffEm+8C+C9a0/w2bmy1/VLy3Y6kvlssdtEGJjCsDyzMSTjGPenePfiXf8AjnwLpWl+J2ur/XtM1CaWLUm8tVa2kRQYiqgHIZQQemKAL37MulQ618TpNNmtrW487RdREa3IUxiTyDtY7hgYODnt1p/xWTTvAGln4W6TZJLqMJjk8QaxPbAS3U+0MIoCwykC5HzDG889M55n4V+Krfwd4nn1e6spbyOXTLuy8uNlU5miKBueMDOTVzWPG9r4k+HtnoniewuLvX9IVYdK1mJ13m2H/LvcA8uo/hYcj88sCX9nm2tr343+ELS8t4bm3l1JVkilQOjjY3BB4Irr/jDJ8QrfwzqEeu23w/TSZLoRZ0qOwN0P3mUx5Pzj7oyfTINecfC7xJB4P+Ieh+KLi1lu4dMuxO8MTBWcBSMAngde9ani6/8AhVeadey+HfDvi2z1iZ/MimvdRt5IFLPltyogY8EgYPXFICh8IYYLn4r+Ere5ijmgl1q1SSORQyuplUEEHgjHavobVtH8VNqnjEfEDwP4Zi8CWttfvFc22m2qXUQUsLZojATJuzsySAAMlsV80+BdZi8O+NtD8QTwSXEWm6hBdvFGwDSCNwxUE8AnHeun8NfEC10j4g+K/Ez6fdSQa7aanbpAsiho/tRO0sehC55x+FAHny52jfnOBux198V9URy/2lqNuPBeheEfF3wz+yItxoVhbW39rRJ5OJGZX2zGcPltwY18swM8LRuhw8ZVlOM4I5B/MV7LF8Tfh63jWD4kzeD9cj8YQutwbe21CNNNkulQL5uNvmKpIyUHFAHjk4QTyCMOIw7BA/3gM8Z98dfemVNf3Ut9f3N7Pt864meaTaMDczFjgdhkmoaYBRRRQAUUUUAFFFFABRRRQAUUUUAFe+fsRf8AJQtd/wCwQP8A0eleB175+xF/yULXf+wQP/R6VMthrc+wYelFEPSisWaBN0r4+/bd/wCShaF/2CD/AOj3r7Bm6V8fftu/8lC0L/sEH/0e9XDcmWx4HRRRWpAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFe+fsRf8lC13/sED/wBHpXgde+fsRf8AJQtd/wCwQP8A0elTLYa3PsGHpRRD0orFmgTdK+Pv23f+ShaF/wBgg/8Ao96+wZulfH37bv8AyULQv+wQf/R71cNyZbHgdFFFakBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV75+xF/yULXf+wQP/R6V4HXvn7EX/JQtd/7BA/8AR6VMthrc+wYelFEPSisWaBN0r4+/bd/5KFoX/YIP/o96+wZulfH37bv/ACULQv8AsEH/ANHvVw3JlseB0UUVqQFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXvn7EX/JQtd/7BA/9HpXgde+fsRf8lC13/sED/0elTLYa3PsGHpRRD0orFmgTdK+Pv23f+ShaF/2CD/6PevsGbpXx9+27/yULQv+wQf/AEe9XDcmWx4HRRRWpAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFe+fsRf8AJQtd/wCwQP8A0eleB175+xF/yULXf+wQP/R6VMthrc+wYelFEPSisWaBN0r4+/bd/wCShaF/2CD/AOj3r7Bm6V8fftu/8lC0L/sEH/0e9XDcmWx4HRRRWpAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFe+fsRf8lB13/sED/wBHpXgde+fsRf8AJQtd/wCwQP8A0elKWw1ufYMPSiiHpRWBoE3Svj/9t7/koWhf9gg/+j3r7CkHFfIX7cUDr468PXBB2PpToD7rMxP/AKEKuG5Mtj59ooorUgKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvff2Iv8AkoWu/wDYIH/o9K8Cr6C/YdgdvHXiG4AOxNKRCfdplI/9BNTLYa3PruHpRToxxRWRoPYZFeC/tmeEpdZ+H9t4htIi8+hTF5gBk/Z5AFc/8BYIfpmvfCKr3dvDdW0ttcRJNDKhjkjcZV1IwVI7gg4oTsxPU/MOivX/AI//AAX1PwHqM+saNbzXnheVyySqCzWWf+Wcv+yOgfoRwcHr5BWydzMKKKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABX2R+xn4Sl0b4f3PiG7iKT67MHhBHP2eMFUP/AmLn6Yrxb4AfBfU/HuowaxrNvNZ+F4nDPKw2te4/wCWcX+ye79AOBk9Pt20t4bW3itreJIYYkCRxoMKigYCgdgAMVnOXQqKJlGBRTgKKzLFpCKWigCKWNJEaORVdGBVlYZDA9QR3FeSeNf2d/hz4jnkureyudCunOWfTZAsZPqYmBX8sV6/RimnYR8zy/smaWXJj8cagq9g2nRk/mHFN/4ZL07/AKHq+/8ABan/AMXX01ikxT5mFkfMv/DJenf9D1ff+C1P/i6P+GS9O/6Hq+/8Fqf/ABdfTWKMUczCyPmX/hkvTv8Aoer7/wAFqf8AxdH/AAyXp3/Q9X3/AILU/wDi6+msUYo5mFkfMv8AwyXp3/Q9X3/gtT/4uj/hkvTv+h6vv/Ban/xdfTWKMUczCyPmX/hkvTv+h6vv/Ban/wAXR/wyXp3/AEPV9/4LU/8Ai6+msUYo5mFkfMv/AAyXp3/Q9X3/AILU/wDi6P8AhkvTv+h6vv8AwWp/8XX01ijFHMwsj5l/4ZL07/oer7/wWp/8XR/wyXp3/Q9X3/gtT/4uvprFGKOZhZHzL/wyXp3/AEPV9/4LU/8Ai6P+GS9O/wCh6vv/AAWp/wDF19NYoxRzMLI+Zf8AhkvTv+h6vv8AwWp/8XR/wyXp3/Q9X3/gtT/4uvprFGKOZhZHzL/wyXp3/Q9X3/gtT/4uj/hkvTv+h6vv/Ban/wAXX01ijFHMwsj5l/4ZL07/AKHq+/8ABan/AMXR/wAMl6d/0PV9/wCC1P8A4uvprFGKOZhZHzL/AMMl6d/0PV9/4LU/+Lo/4ZL07/oer7/wWp/8XX01ijFHMwsj5l/4ZL07/oer7/wWp/8AF0f8Ml6d/wBD1ff+C1P/AIuvprFGKOZhZHzL/wAMl6d/0PV9/wCC1P8A4uj/AIZL07/oer7/AMFqf/F19NYoxRzMLI+Zf+GS9O/6Hq+/8Fqf/F0f8Ml6d/0PV9/4LU/+Lr6axRijmYWR8y/8Ml6d/wBD1ff+C1P/AIuj/hkvTv8Aoer7/wAFqf8AxdfTWKMUczCyPmX/AIZL07/oer7/AMFqf/F0f8Ml6d/0PV9/4LU/+Lr6axRijmYWR8y/8Ml6d/0PV9/4LU/+Lpf+GS9O/wCh6vv/AAWp/wDF19M4oxRzMLI+aIv2TNLDgyeONQZe4XTowfzLmu48Ffs7/Dnw5cR3VxZXOu3SHKvqUgaMH1ESgL+ea9gxRijmYWRHFGkaLHGqoigKqqMBQOgA7CpAKKWpGFFFFAH/2Q==" alt="Use Kosen Sneakers">
-    </div>
+    <div class="bn-art" id="bnArt"></div>
   </div>
 
-  <!-- BENEFÍCIOS -->
-  <div class="perks">
+  <!-- CONFIANÇA -->
+  <div class="trust">
+    <div class="perk"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h14v11H2zM16 12h5l4 4v3h-9"/><circle cx="7" cy="21" r="2"/><circle cx="21" cy="21" r="2"/></svg><div><b>Envio em 24h úteis</b><span>frete calculado pelo CEP</span></div></div>
     <div class="perk"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="22" height="15" rx="2"/><path d="M3 12h22"/></svg><div><b>3x sem juros</b><span>no cartão de crédito</span></div></div>
     <div class="perk"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3l11 11-11 11L3 14z"/></svg><div><b>10% OFF no PIX</b><span>desconto automático</span></div></div>
-    <div class="perk"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h14v11H2zM16 12h5l4 4v3h-9"/><circle cx="7" cy="21" r="2"/><circle cx="21" cy="21" r="2"/></svg><div><b>Envio em 24h úteis</b><span>frete calculado pelo CEP</span></div></div>
-    <div class="perk"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14a10 10 0 0 1 18-6M24 14a10 10 0 0 1-18 6"/><path d="M22 3v5h-5M6 25v-5h5"/></svg><div><b>Troca fácil</b><span>primeira troca grátis</span></div></div>
+    <div class="perk"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="12" width="16" height="12" rx="2"/><path d="M9 12V8a5 5 0 0 1 10 0v4"/></svg><div><b>Compra segura</b><span>pagamento pelo Mercado Pago</span></div></div>
   </div>
 
   <!-- CATEGORIAS -->
-  <section>
-    <div class="sec-title"><div><span class="spaced">Categorias</span><h2>Escolha o seu</h2></div></div>
-    <div class="gens">
-      <a href="#produtos" class="gen f" onclick="go('F','all')">
-        <div class="ph" id="genF"></div>
-        <h3>Feminino</h3>
-        <div class="go">Do 34 ao 40 · <span id="nF"></span><span class="arr">→</span></div>
-      </a>
-      <a href="#produtos" class="gen m" onclick="go('M','all')">
-        <div class="ph" id="genM"></div>
-        <h3>Masculino</h3>
-        <div class="go">Do 37 ao 45 · <span id="nM"></span><span class="arr">→</span></div>
-      </a>
+  <section id="categorias">
+    <div class="stt"><h2>Nossas categorias</h2><a href="#produtos" class="vt" onclick="go('','all')">Ver todos →</a></div>
+    <div class="marcas" id="marcas"></div>
+    <div class="gens2">
+      <a href="#produtos" class="g2" onclick="go('F','all')"><span id="genF"></span><div><h3>Feminino</h3><span id="nF"></span></div></a>
+      <a href="#produtos" class="g2" onclick="go('M','all')"><span id="genM"></span><div><h3>Masculino</h3><span id="nM"></span></div></a>
     </div>
-    <div class="styles" id="styles"></div>
   </section>
+
+  <!-- VITRINES -->
+  <div id="vitrines"></div>
 
   <!-- PRODUTOS -->
   <section id="produtos">
     <div class="sec-title">
-      <div><span class="spaced" id="gridKicker">Kosen Sneakers</span><h2 id="gridTitle">Lançamentos</h2></div>
+      <div><span class="spaced" id="gridKicker" style="color:var(--acc)">Kosen Sneakers</span><h2 id="gridTitle">Lançamentos</h2></div>
       <div class="tabs">
         <button class="tab on" data-tab="lanc" onclick="setTab('lanc')">Lançamentos</button>
         <button class="tab" data-tab="all" onclick="setTab('all')">Todos</button>
       </div>
     </div>
     <div class="filters">
-      <div class="frow"><label>Categoria:</label><div id="genFilter" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-        <input id="busca" class="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar tênis…" oninput="state.q=this.value;render()" style="margin-left:auto"></div>
+      <div class="frow"><label>Categoria:</label><div id="genFilter" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+      <div class="frow"><label>Marca:</label><div id="marcaFilter" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
       <div class="frow"><label>Estilo:</label><div id="styleFilter" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
       <div class="frow"><label>Filtrar por numeração:</label><div id="sizeFilter" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
     </div>
@@ -651,7 +810,7 @@ let store=null; try{ store=window.localStorage }catch(e){}
 const load=(k,d)=>{ try{ return JSON.parse(store.getItem(k)) ?? d }catch(e){ return d } };
 const save=(k,v)=>{ try{ store.setItem(k,JSON.stringify(v)) }catch(e){} };
 
-const state = { tab:"lanc", gen:"", estilo:"", size:null, q:"", limit:8, picked:{}, favs:load("ks_favs",[]) };
+const state = { tab:"lanc", gen:"", marca:"", estilo:"", size:null, q:"", limit:8, picked:{}, favs:load("ks_favs",[]) };
 let cart = load("ks_cart",[]);
 let ship = null, shipOpts = null;
 
@@ -662,18 +821,19 @@ function init(){
   cart = cart.filter(i=>PRODUTOS.some(p=>p.id===i.id && p.tam.includes(i.t))); save("ks_cart",cart);   /* tira da sacola itens que saíram do catálogo */
   const t = LOJA.avisos.map(a=>`<span>${a}</span><span>✦</span>`).join("");
   $("track").innerHTML = t+t+t;
-  /* Banner e categorias: usam a 1ª foto real do catálogo; sem foto, fica o desenho */
-  const fotoDe = g => (PRODUTOS.find(p=>p.hero && p.img && (!g || p.g===g)) || PRODUTOS.find(p=>p.img && !p.teste && (!g || p.g===g))||{}).img;
-  const hf = fotoDe(""), ff = fotoDe("F"), mf = fotoDe("M");
-  if(hf){ $("heroShoe").classList.add("foto"); $("heroShoe").innerHTML = `<img src="${hf}" alt="Tênis Kosen">`; }
-  else $("heroShoe").innerHTML = shoe("Plataforma","#f7f4ee","#191919","#ffffff");
-  if(ff){ $("genF").classList.add("foto"); $("genF").innerHTML = `<img src="${ff}" alt="Tênis femininos">`; }
-  else $("genF").innerHTML = shoe("Plataforma","#ffffff","#c9a88c","#f7f3ec");
-  if(mf){ $("genM").classList.add("foto"); $("genM").innerHTML = `<img src="${mf}" alt="Tênis masculinos">`; }
-  else $("genM").innerHTML = shoe("Casual","#e8e4db","#191919","#ffffff");
-  $("nF").textContent = PRODUTOS.filter(p=>!p.teste&&(p.g==="F"||p.g==="U")).length+" modelos";
-  $("nM").textContent = PRODUTOS.filter(p=>!p.teste&&(p.g==="M"||p.g==="U")).length+" modelos";
-  $("styles").innerHTML = ESTILOS.map(e=>`<a href="#produtos" class="style" onclick="state.estilo='${e}';go('','all')"><span>${e}</span><svg class="mini" viewBox="0 0 240 140">${shoe(e,"#efebe3","#191919","#ffffff").replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg></a>`).join("");
+  /* Banner: 3 fotos de lançamentos; categorias: foto real de cada marca/gênero */
+  const comFoto = novos(PRODUTOS.filter(p=>p.img && !p.teste));
+  const hero = PRODUTOS.filter(p=>p.hero && p.img), escolhidas = [];
+  [...hero, ...comFoto.filter(p=>p.tags.includes("new")), ...comFoto].forEach(p=>{ if(escolhidas.length<3 && !escolhidas.some(x=>x.id===p.id || marcaDe(x)===marcaDe(p))) escolhidas.push(p); });
+  comFoto.forEach(p=>{ if(escolhidas.length<3 && !escolhidas.includes(p)) escolhidas.push(p); });
+  $("bnArt").innerHTML = escolhidas.map(p=>`<div><img src="${p.img}" alt="${p.nome}"></div>`).join("");
+  const fotoDe = g => (comFoto.find(p=>p.g===g)||{}).img;
+  const ff = fotoDe("F"), mf = fotoDe("M");
+  if(ff) $("genF").innerHTML = `<img src="${ff}" alt="Tênis femininos">`;
+  if(mf) $("genM").innerHTML = `<img src="${mf}" alt="Tênis masculinos">`;
+  $("nF").textContent = PRODUTOS.filter(p=>!p.teste&&(p.g==="F"||p.g==="U")).length+" modelos · do 34 ao 40";
+  $("nM").textContent = PRODUTOS.filter(p=>!p.teste&&(p.g==="M"||p.g==="U")).length+" modelos · do 37 ao 44";
+  renderMarcas(); renderVitrines();
   document.querySelectorAll(".wa-link").forEach(a=>a.href="https://wa.me/"+LOJA.whatsapp);
   $("waText").textContent = LOJA.whatsappTexto;
   document.querySelectorAll(".waTxt").forEach(e=>e.textContent=LOJA.whatsappTexto);
@@ -683,7 +843,7 @@ function init(){
 }
 
 function go(gen,tab){
-  state.gen=gen; state.tab=tab; state.limit=8; state.size=null;
+  state.gen=gen; state.tab=tab; state.limit=8; state.size=null; state.marca=""; state.q=""; sincBusca("");
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   renderFilters(); render();
 }
@@ -692,6 +852,8 @@ function setTab(t){ state.tab=t; state.limit=8; document.querySelectorAll(".tab"
 function renderFilters(){
   $("genFilter").innerHTML = [["","Todos"],["F","Feminino"],["M","Masculino"]].map(([v,n])=>
     `<button class="chip ${state.gen===v?'on':''}" onclick="state.gen='${v}';state.size=null;renderFilters();render()">${n}</button>`).join("");
+  $("marcaFilter").innerHTML = [["","Todas"],...contaMarcas().map(([m])=>[m,nomeMarca(m)])].map(([v,n])=>
+    `<button class="chip ${state.marca===v?'on':''}" onclick="state.marca='${v}';state.limit=12;renderFilters();render()">${n}</button>`).join("");
   $("styleFilter").innerHTML = ["",...ESTILOS].map(e=>
     `<button class="chip ${state.estilo===e?'on':''}" onclick="state.estilo='${e}';renderFilters();render()">${e||'Todos'}</button>`).join("");
   const sizes = state.gen==="F"?FEM : state.gen==="M"?MASC : [33,34,35,36,37,38,39,40,41,42,43,44];
@@ -705,6 +867,7 @@ function filtered(){
   if(state.tab==="best") l=l.filter(p=>p.tags.includes("best"));
   if(state.tab==="outlet") l=l.filter(p=>p.tags.includes("outlet")||p.de);
   if(state.gen) l=l.filter(p=>p.g===state.gen||p.g==="U");
+  if(state.marca) l=l.filter(p=>marcaDe(p)===state.marca);
   if(state.estilo) l=l.filter(p=>p.estilo===state.estilo);
   if(state.size) l=l.filter(p=>p.tam.includes(state.size)&&!p.esgotado.includes(state.size));
   if(state.q){ const q=state.q.toLowerCase(); l=l.filter(p=>(p.nome+" "+p.estilo).toLowerCase().includes(q)); }
@@ -715,9 +878,11 @@ function render(){
   const titles={lanc:"Lançamentos",all:"Todos os tênis"};
   const g = state.gen==="F"?"Feminino":state.gen==="M"?"Masculino":"";
   $("gridTitle").textContent = g ? (state.tab==="all" ? `Tênis ${g.toLowerCase()}` : `${titles[state.tab]} · ${g}`) : titles[state.tab];
+  if(state.marca) $("gridTitle").textContent = nomeMarca(state.marca) + (g?` · ${g}`:"");
+  if(state.q) $("gridTitle").textContent = `Busca: “${state.q}”`;
   $("gridKicker").textContent = state.estilo ? `Estilo ${state.estilo}` : "Kosen Sneakers";
   const list = filtered();
-  $("grid").innerHTML = list.length ? list.slice(0,state.limit).map(card).join("") : `<div class="empty">Nenhum tênis encontrado com esse filtro.</div>`;
+  $("grid").innerHTML = list.length ? list.slice(0,state.limit).map(card).join("") : `<div class="empty">Nenhum tênis encontrado.${state.q||state.marca?` <a href="#produtos" style="text-decoration:underline;font-weight:700" onclick="go('','all')">Ver todos os tênis</a>`:""}</div>`;
   $("moreWrap").style.display = list.length>state.limit ? "flex":"none";
 }
 
@@ -741,8 +906,10 @@ function card(p){
     </div>
     <h3>${p.nome}</h3>
     <div class="price">
-      <div class="pix">${brl(pix(p.preco))}<small>no PIX</small></div>
-      <div class="list">${p.de?`<s>${brl(p.de)}</s>`:""}${brl(p.preco)} ou ${LOJA.parcelas}x de ${brl(p.preco/LOJA.parcelas)} sem juros</div>
+      <span class="por">Preço por</span>
+      <div class="val">${p.de?`<s>${brl(p.de)}</s>`:""}${brl(p.preco)}</div>
+      <div class="parc">ou ${LOJA.parcelas}x de ${brl(p.preco/LOJA.parcelas)} sem juros</div>
+      <div class="pixl">${brl(pix(p.preco))} no PIX <small style="font-weight:600">(10% OFF)</small></div>
     </div>
     <div class="sizes">${p.tam.map(t=>{const out=p.esgotado.includes(t);
       return `<button class="size ${out?'out':''} ${pk===t?'on':''}" ${out?'disabled title="Esgotado"':''} onclick="pick(${p.id},${t})">${t}</button>`}).join("")}</div>
@@ -1018,7 +1185,8 @@ function contaPreenche(){
   const e = c.endereco || {};
   return {nome:c.nome, email:c.email, fone:c.fone, cep:e.cep?String(e.cep).replace(/^(\d{5})(\d{3})$/,"$1-$2"):"", numero:e.numero, rua:e.rua, comp:e.comp, bairro:e.bairro, cidade:e.cidade, uf:e.uf};
 }
-function marcaConta(){ const d=$("contaDot"); if(d) d.style.display = sessao ? "block" : "none"; }
+function marcaConta(){ const d=$("contaDot"); if(d) d.style.display = sessao ? "block" : "none";
+  const l1=$("contaL1"); if(l1) l1.textContent = sessao && sessao.conta ? "Olá, "+((sessao.conta.nome||"").split(" ")[0]||"cliente") : "Entrar / Criar conta"; }
 async function apiConta(acao, extra={}){
   const h={"Content-Type":"application/json"}; if(sessao) h.Authorization="Bearer "+sessao.token;
   const r = await fetch("/api/conta",{method:"POST",headers:h,body:JSON.stringify({acao,...extra})});
@@ -1037,11 +1205,13 @@ function telaConta(aviso=""){
   const msg = `<div class="cmsg${aviso&&aviso.startsWith("✓")?" ok":""}" id="cMsg">${escH(aviso)}</div>`;
   if(t==="entrar") b.innerHTML = tabs+`<form class="cform" id="cF">
       <p style="font-size:14px;color:var(--mute)">Acompanhe seus pedidos, o rastreio e salve seu endereço para comprar mais rápido.</p>
+      <div class="csocial" id="cSocial"></div><div class="ou" id="cOu">ou com seu e-mail</div>
       <label>E-mail<input name="email" type="email" autocomplete="email" required value="${escH(contaUI.email)}"></label>
       <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
       ${msg}<button class="cbtn">Entrar</button>
       <a href="#" class="clink" onclick="contaUI.tela='esqueci';telaConta();return false">Esqueci minha senha</a></form>`;
   else if(t==="criar") b.innerHTML = tabs+`<form class="cform" id="cF">
+      <div class="csocial" id="cSocial"></div><div class="ou" id="cOu">ou com seu e-mail</div>
       <label>Nome completo<input name="nome" autocomplete="name" required></label>
       <label>E-mail<input name="email" type="email" autocomplete="email" required value="${escH(contaUI.email)}"></label>
       <label>Senha (mínimo 8 caracteres)<input name="senha" type="password" minlength="8" autocomplete="new-password" required></label>
@@ -1062,6 +1232,7 @@ function telaConta(aviso=""){
       <a href="#" class="clink" onclick="contaUI.tela='entrar';telaConta();return false">Voltar</a></form>`;
   else return telaLogada(aviso);
   const f=$("cF"); f.onsubmit = e=>{ e.preventDefault(); enviarConta(f); };
+  if(t==="entrar"||t==="criar") montaSocial();
   const p=f.querySelector("input:not([value]),input[value='']"); if(p) setTimeout(()=>p.focus(),50);
 }
 async function enviarConta(f){
@@ -1111,16 +1282,132 @@ async function telaLogada(aviso=""){
       <div class="duo"><label>Cidade<input name="cidade" value="${escH(e.cidade)}"></label><label>UF<input name="uf" maxlength="2" value="${escH(e.uf)}"></label></div>
       <div class="cmsg" id="cDMsg"></div><button class="cbtn">Salvar dados</button>
       <p style="font-size:12px;color:var(--mute)">Esses dados já vêm preenchidos quando você finalizar uma compra.</p></form>
-      <form class="cform" id="cS" style="margin-top:18px"><b style="font-size:14px">Trocar senha</b>
-      <label>Senha atual<input name="atual" type="password" autocomplete="current-password" required></label>
+      <form class="cform" id="cS" style="margin-top:18px"><b style="font-size:14px">${c.temSenha===false?"Criar uma senha (opcional)":"Trocar senha"}</b>
+      ${c.temSenha===false?`<p style="font-size:12px;color:var(--mute)">Você entra com ${escH(c.via||"Google/Microsoft/Apple")}. Se quiser, crie uma senha para entrar também com e-mail.</p>`:`<label>Senha atual<input name="atual" type="password" autocomplete="current-password" required></label>`}
       <label>Nova senha (mínimo 8)<input name="nova" type="password" minlength="8" autocomplete="new-password" required></label>
-      <div class="cmsg" id="cSMsg"></div><button class="cbtn ghost">Trocar senha</button></form>`;
+      <div class="cmsg" id="cSMsg"></div><button class="cbtn ghost">${c.temSenha===false?"Criar senha":"Trocar senha"}</button></form>`;
     $("cD").onsubmit = async ev=>{ ev.preventDefault(); const v=Object.fromEntries(new FormData(ev.target)), m=$("cDMsg");
       try{ const j=await apiConta("salvar",{nome:v.nome,fone:v.fone,endereco:{cep:v.cep,rua:v.rua,numero:v.numero,comp:v.comp,bairro:v.bairro,cidade:v.cidade,uf:v.uf}});
         sessao.conta=j.conta; save("ks_sessao",sessao); m.className="cmsg ok"; m.textContent="✓ Dados salvos"; }catch(e){ m.className="cmsg"; m.textContent=e.message; } };
     $("cS").onsubmit = async ev=>{ ev.preventDefault(); const v=Object.fromEntries(new FormData(ev.target)), m=$("cSMsg");
-      try{ await apiConta("trocarSenha",v); ev.target.reset(); m.className="cmsg ok"; m.textContent="✓ Senha alterada"; }catch(e){ m.className="cmsg"; m.textContent=e.message; } };
+      try{ await apiConta("trocarSenha",v); ev.target.reset(); m.className="cmsg ok"; m.textContent="✓ Senha salva"; if(sessao.conta.temSenha===false){ sessao.conta.temSenha=true; save("ks_sessao",sessao); } }catch(e){ m.className="cmsg"; m.textContent=e.message; } };
   }
+}
+
+/* ============================================================
+   Marcas, vitrines e busca do topo
+   ============================================================ */
+const MARCAS = [["Adidas","Adidas"],["New Balance","New Balance"],["Nike","Nike"],["Vans","Vans"],["On","On Running"],["Puma","Puma"],["Mizuno","Mizuno"],["Asics","Asics"],["Armani","Armani"],["Hugo","Hugo Boss"],["Dolce","Dolce & Gabbana"],["Converse","Converse"],["Fila","Fila"],["Oakley","Oakley"],["Reserva","Reserva"]];
+const marcaDe = p => { const n=(p.nome||"").toLowerCase(); const m=MARCAS.find(([k])=>n.startsWith(k.toLowerCase()+" ")); return m?m[0]:"Outras"; };
+const nomeMarca = k => (MARCAS.find(m=>m[0]===k)||[k,k])[1];
+const novos = l => l.slice().sort((a,b)=>b.id-a.id);
+function contaMarcas(){
+  const c={}; PRODUTOS.forEach(p=>{ if(p.teste) return; const m=marcaDe(p); if(m!=="Outras") c[m]=(c[m]||0)+1; });
+  return Object.entries(c).sort((a,b)=>b[1]-a[1]);
+}
+function mini(p){
+  return `<div class="mc" onclick="abrirProduto(${p.id})" role="button" aria-label="${p.nome}">
+    <div class="mf">${media(p)}</div>
+    <div class="tx"><h4>${p.nome}</h4>
+      <div class="price"><span class="por">Preço por</span><div class="val">${p.de?`<s>${brl(p.de)}</s>`:""}${brl(p.preco)}</div>
+      <div class="parc">ou ${LOJA.parcelas}x de ${brl(p.preco/LOJA.parcelas)} sem juros</div>
+      <div class="pixl">${brl(pix(p.preco))} no PIX</div></div></div></div>`;
+}
+function renderMarcas(){
+  const top = contaMarcas().slice(0,7);
+  const foto = m => (novos(PRODUTOS).find(p=>p.img && marcaDe(p)===m)||{}).img;
+  $("marcas").innerHTML = top.map(([m,n])=>{ const f=foto(m);
+    return `<a href="#produtos" class="marca" onclick="verMarca('${m}')"><div class="mf">${f?`<img src="${f}" alt="${nomeMarca(m)}" loading="lazy">`:""}</div><b>${nomeMarca(m)}</b><small>${n} modelos</small></a>`; }).join("")
+    + `<a href="#produtos" class="marca" onclick="go('','all')"><div class="mf" style="display:grid;place-items:center;background:#0d0d0d;color:#fff;font-size:34px;font-weight:800">+</div><b>Todas</b><small>${PRODUTOS.filter(p=>!p.teste).length} modelos</small></a>`;
+}
+function renderVitrines(){
+  const comFoto = novos(PRODUTOS.filter(p=>p.img && !p.teste && !p.tam.every(t=>p.esgotado.includes(t))));
+  const linhas = [["Lançamentos", comFoto.filter(p=>p.tags.includes("new")), "go('','lanc')"]];
+  contaMarcas().filter(([,n])=>n>=4).slice(0,5).forEach(([m])=>linhas.push([nomeMarca(m), comFoto.filter(p=>marcaDe(p)===m), `verMarca('${m}')`]));
+  $("vitrines").innerHTML = linhas.filter(l=>l[1].length).map(([t,l,acao])=>`
+    <section><div class="stt"><h2>${t}</h2><a href="#produtos" class="vt" onclick="${acao}">Ver todos →</a></div>
+    <div class="vit">${l.slice(0,15).map(mini).join("")}</div></section>`).join("");
+}
+function sincBusca(v){ document.querySelectorAll(".sbox input").forEach(i=>{ if(i.value!==v) i.value=v; }); }
+function verMarca(m){ state.marca=m; state.gen=""; state.tab="all"; state.estilo=""; state.size=null; state.q=""; sincBusca(""); state.limit=12;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab==="all")); renderFilters(); render(); }
+function limpaTudo(){ state.marca=""; state.q=""; state.estilo=""; sincBusca(""); go('','lanc'); }
+let buscaT=null;
+function buscaViva(v){
+  state.q=v; sincBusca(v); state.limit=12;
+  if(v && (state.marca||state.gen||state.estilo||state.size)){ state.marca=""; state.gen=""; state.estilo=""; state.size=null; renderFilters(); }
+  if(v && state.tab!=="all"){ state.tab="all"; document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab==="all")); }
+  render(); clearTimeout(buscaT);
+  if(v.trim().length>=2) buscaT=setTimeout(()=>{ const g=$("produtos").getBoundingClientRect(); if(g.top>window.innerHeight*.6||g.bottom<0) $("produtos").scrollIntoView({behavior:"smooth"}); },900);
+}
+function buscar(v){ clearTimeout(buscaT); buscaViva(v); document.activeElement&&document.activeElement.blur(); $("produtos").scrollIntoView({behavior:"smooth"}); }
+function abrirProduto(id){
+  const p=PRODUTOS.find(x=>x.id===id); if(!p) return;
+  state.q=p.nome; state.marca=""; state.gen=""; state.estilo=""; state.size=null; state.tab="all"; state.limit=12; sincBusca(p.nome);
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab==="all"));
+  renderFilters(); render(); $("produtos").scrollIntoView({behavior:"smooth"});
+}
+
+/* ============================================================
+   Entrar com Google, Microsoft (Hotmail/Outlook) e Apple
+   ============================================================ */
+let cfgSocial=null;
+const aleatorio = () => { const a=new Uint8Array(16); crypto.getRandomValues(a); return Array.from(a,b=>b.toString(16).padStart(2,"0")).join(""); };
+const carregaScript = src => new Promise((ok,erro)=>{ if(document.querySelector(`script[src="${src}"]`)) return ok(); const s=document.createElement("script"); s.src=src; s.async=true; s.onload=ok; s.onerror=()=>erro(new Error("Não consegui carregar o login. Tente de novo.")); document.head.appendChild(s); });
+async function socialCfg(){
+  if(cfgSocial) return cfgSocial;
+  try{ const r=await fetch("/api/conta",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"config"})}); cfgSocial=r.ok?await r.json():{}; }catch(e){ cfgSocial={}; }
+  return cfgSocial;
+}
+function msgSocial(t){ const m=$("cMsg"); if(m){ m.className="cmsg"; m.textContent=t; } }
+async function loginSocial(provedor, token, nonce, nome){
+  msgSocial(""); document.querySelectorAll(".sbtn").forEach(b=>b.disabled=true);
+  try{ const j=await apiConta("social",{provedor,token,nonce,nome:nome||""}); entrouConta(j); toast("Você entrou ✦"); }
+  catch(e){ msgSocial(e.message); document.querySelectorAll(".sbtn").forEach(b=>b.disabled=false); }
+}
+async function montaSocial(){
+  const el=$("cSocial"); if(!el) return;
+  const c=await socialCfg(); if(!$("cSocial")) return;
+  if(!c.google && !c.microsoft && !c.apple){ el.remove(); const o=$("cOu"); if(o) o.remove(); return; }
+  el.innerHTML = (c.google?`<div id="gBtn"></div>`:"")
+    + (c.microsoft?`<button type="button" class="sbtn" onclick="entrarMicrosoft()"><svg width="18" height="18" viewBox="0 0 21 21"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>Continuar com Hotmail / Outlook</button>`:"")
+    + (c.apple?`<button type="button" class="sbtn apple" onclick="entrarApple()"><svg width="17" height="20" viewBox="0 0 17 20" fill="#fff"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.2zM11.6 3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Continuar com Apple</button>`:"");
+  if(c.google){
+    try{
+      await carregaScript("https://accounts.google.com/gsi/client");
+      const nonce=aleatorio();
+      google.accounts.id.initialize({client_id:c.google, nonce, ux_mode:"popup", callback:r=>loginSocial("google",r.credential,nonce)});
+      const g=$("gBtn"); if(g) google.accounts.id.renderButton(g,{theme:"outline",size:"large",shape:"pill",text:"continue_with",locale:"pt-BR",width:Math.min(400,Math.max(240,el.clientWidth||320))});
+    }catch(e){ const g=$("gBtn"); if(g) g.remove(); }
+  }
+}
+function entrarMicrosoft(){
+  const c=cfgSocial||{}; if(!c.microsoft) return;
+  const state=aleatorio(), nonce=aleatorio();
+  try{ localStorage.removeItem("ks_auth"); }catch(e){}
+  const u = "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize?" + new URLSearchParams({client_id:c.microsoft,response_type:"id_token",redirect_uri:location.origin+"/auth.html",response_mode:"fragment",scope:"openid email profile",state,nonce,prompt:"select_account"});
+  const w = window.open(u,"kosen_login","width=520,height=680");
+  if(!w){ msgSocial("Libere as janelas pop-up deste site para entrar com Hotmail/Outlook."); return; }
+  let feito=false;
+  const tenta=()=>{ let r=null; try{ r=JSON.parse(localStorage.getItem("ks_auth")||"null"); }catch(e){}
+    if(!r||r.state!==state||feito) return false; feito=true; try{ localStorage.removeItem("ks_auth"); }catch(e){}
+    clearInterval(t); window.removeEventListener("storage",ouve);
+    if(r.erro) msgSocial("Não foi possível entrar com a Microsoft. Tente de novo."); else loginSocial("microsoft",r.id_token,nonce);
+    return true; };
+  const ouve=e=>{ if(e.key==="ks_auth") tenta(); };
+  window.addEventListener("storage",ouve);
+  const t=setInterval(()=>{ if(!tenta() && w.closed){ setTimeout(()=>{ if(!tenta()){ clearInterval(t); window.removeEventListener("storage",ouve); } },800); } },600);
+}
+async function entrarApple(){
+  const c=cfgSocial||{}; if(!c.apple) return;
+  try{
+    await carregaScript("https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/pt_BR/appleid.auth.js");
+    const nonce=aleatorio();
+    AppleID.auth.init({clientId:c.apple, scope:"name email", redirectURI:location.origin+"/auth.html", state:aleatorio(), nonce, usePopup:true});
+    const r = await AppleID.auth.signIn();
+    const n = r.user && r.user.name ? [r.user.name.firstName,r.user.name.lastName].filter(Boolean).join(" ") : "";
+    loginSocial("apple", r.authorization.id_token, nonce, n);
+  }catch(e){ if(e && e.error==="popup_closed_by_user") return; msgSocial("Não foi possível entrar com a Apple. Tente de novo."); }
 }
 
 </script>

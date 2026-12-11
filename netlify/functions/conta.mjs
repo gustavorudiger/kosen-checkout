@@ -1,7 +1,7 @@
-// Área do cliente: cadastro (com código no e-mail), login, esqueci a senha, meus pedidos, meus dados.
+// Área do cliente: cadastro (com código no e-mail), login (também com Google, Microsoft e Apple), esqueci a senha, meus pedidos, meus dados.
 // Senhas guardadas só como hash (scrypt). Sessão assinada, válida por 30 dias.
 // Login: 8 tentativas erradas a cada 15 min por e-mail+IP. Códigos: 15 min, 5 tentativas.
-import { createHash, createHmac, randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, createPublicKey, randomBytes, randomInt, scryptSync, timingSafeEqual, verify as verificaAssinatura } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import { pedidosDoEmail, contarTentativa, zerarTentativas, STATUS } from "../lib/pedidos.mjs";
 import { enviarEmail, modeloEmail, RODAPE_TEXTO } from "../lib/avisos.mjs";
@@ -57,7 +57,47 @@ function codigoValido(c, cod) {
   const a = Buffer.from(c.codigo.hash), b = Buffer.from(hashCodigo(String(cod || "").trim()));
   return a.length === b.length && timingSafeEqual(a, b);
 }
-const publico = c => ({ nome: c.nome, email: c.email, fone: c.fone || "", endereco: c.endereco || {} });
+const publico = c => ({ nome: c.nome, email: c.email, fone: c.fone || "", endereco: c.endereco || {},
+  temSenha: !!(c.senha && c.senha.sal), via: c.social ? Object.keys(c.social).map(k => ({ google: "Google", microsoft: "Hotmail/Outlook", apple: "Apple" })[k] || k).join(" / ") : "" });
+
+// ---- Login com Google, Microsoft (Hotmail/Outlook pessoal) e Apple ----
+// O site recebe um "id_token" assinado pelo provedor; aqui conferimos a assinatura com as chaves públicas dele.
+const PROV = {
+  google: { jwks: "https://www.googleapis.com/oauth2/v3/certs", iss: ["https://accounts.google.com", "accounts.google.com"], env: "GOOGLE_CLIENT_ID" },
+  microsoft: { jwks: "https://login.microsoftonline.com/consumers/discovery/v2.0/keys", iss: ["https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0"], env: "MS_CLIENT_ID" },
+  apple: { jwks: "https://appleid.apple.com/auth/keys", iss: ["https://appleid.apple.com"], env: "APPLE_CLIENT_ID" },
+};
+const idCliente = p => String(Netlify.env.get(PROV[p].env) || "").trim();
+const cacheChaves = {};
+async function chavesDe(p, renovar) {
+  const c = cacheChaves[p];
+  if (!renovar && c && c.ate > Date.now()) return c.keys;
+  const r = await fetch(PROV[p].jwks);
+  if (!r.ok) throw new Error("JWKS");
+  const keys = (await r.json()).keys || [];
+  cacheChaves[p] = { keys, ate: Date.now() + 3600000 };
+  return keys;
+}
+async function validaIdToken(p, token, nonce) {
+  const [h, corpo, sig] = String(token || "").split(".");
+  if (!h || !corpo || !sig) return null;
+  let cab, d;
+  try { cab = JSON.parse(Buffer.from(h, "base64url").toString()); d = JSON.parse(Buffer.from(corpo, "base64url").toString()); } catch { return null; }
+  if (cab.alg !== "RS256") return null;
+  let k = (await chavesDe(p)).find(x => x.kid === cab.kid);
+  if (!k) k = (await chavesDe(p, true)).find(x => x.kid === cab.kid);
+  if (!k) return null;
+  const chave = createPublicKey({ key: { kty: k.kty, n: k.n, e: k.e }, format: "jwk" });
+  if (!verificaAssinatura("RSA-SHA256", Buffer.from(h + "." + corpo), chave, Buffer.from(sig, "base64url"))) return null;
+  const agora = Date.now() / 1000;
+  if (!PROV[p].iss.includes(d.iss)) return null;
+  const aud = Array.isArray(d.aud) ? d.aud : [d.aud];
+  if (!aud.includes(idCliente(p))) return null;
+  if (!d.exp || d.exp < agora - 60 || (d.iat && d.iat > agora + 300)) return null;
+  const n = String(nonce || "");
+  if (!n || !d.nonce || (d.nonce !== n && d.nonce !== createHash("sha256").update(n).digest("hex"))) return null;
+  return d;
+}
 
 export default async (req, context) => {
   if (req.method !== "POST") return json({ erro: "Método não permitido" }, 405);
@@ -65,6 +105,32 @@ export default async (req, context) => {
   let b = {};
   try { b = JSON.parse((await req.text()).slice(0, 10000) || "{}"); } catch { return json({ erro: "Pedido inválido" }, 400); }
   const ip = (context && context.ip) || "sem-ip";
+
+  // Quais botões de login social aparecem no site (só os que têm a chave configurada no Netlify)
+  if (b.acao === "config") return json({ google: idCliente("google"), microsoft: idCliente("microsoft"), apple: idCliente("apple") });
+
+  if (b.acao === "social") {
+    const p = String(b.provedor || "");
+    if (!PROV[p] || !idCliente(p)) return json({ erro: "Esse tipo de login não está disponível." }, 400);
+    if ((await contarTentativa("soc:" + createHash("sha256").update(ip).digest("hex").slice(0, 24), 15)) > 30) return json({ erro: "Muitas tentativas. Espere alguns minutos." }, 429);
+    let d = null;
+    try { d = await validaIdToken(p, b.token, b.nonce); } catch { return json({ erro: "Não consegui confirmar o login agora. Tente de novo." }, 503); }
+    if (!d) return json({ erro: "Não foi possível confirmar o seu login. Tente de novo." }, 401);
+    const em = normEmail(p === "microsoft" ? (d.email || d.preferred_username) : d.email);
+    const verif = p === "microsoft" ? true : (d.email_verified === true || d.email_verified === "true");
+    if (!emailOk(em) || !verif) return json({ erro: "Sua conta não informou um e-mail confirmado. Use o cadastro com e-mail." }, 400);
+    let c = await st.get(kConta(em), { type: "json" });
+    const nomeTok = limpa(d.name || b.nome || [d.given_name, d.family_name].filter(Boolean).join(" "), 80);
+    if (!c) c = { email: em, nome: nomeTok || em.split("@")[0], senha: null, verificado: true, criadoEm: new Date().toISOString() };
+    else if (!c.verificado) {
+      // cadastro com e-mail que nunca foi confirmado: a senha pode não ser do dono do e-mail, então é descartada
+      c.verificado = true; c.senha = null; delete c.codigo; delete c.novaSenha;
+      if (nomeTok) c.nome = nomeTok;
+    }
+    c.social = { ...(c.social || {}), [p]: String(d.sub || "").slice(0, 200) };
+    await st.setJSON(kConta(em), c);
+    return json({ token: criarToken(em), conta: publico(c) });
+  }
   const email = normEmail(b.email);
   const st = contas();
 
@@ -154,7 +220,8 @@ export default async (req, context) => {
   }
 
   if (b.acao === "trocarSenha") {
-    if (!confere(String(b.atual || ""), c.senha)) return json({ erro: "Senha atual incorreta." }, 400);
+    const temSenha = !!(c.senha && c.senha.sal);
+    if (temSenha && !confere(String(b.atual || ""), c.senha)) return json({ erro: "Senha atual incorreta." }, 400);
     if (String(b.nova || "").length < 8) return json({ erro: "A nova senha precisa ter pelo menos 8 caracteres." }, 400);
     c.senha = hashSenha(String(b.nova)); await st.setJSON(kConta(logado), c);
     return json({ ok: true });

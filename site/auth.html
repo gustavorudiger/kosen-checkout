@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrando… — Kosen Sneakers</title>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f4f4f4;color:#191919}p{font-size:15px}</style>
+</head>
+<body>
+<p id="m">Entrando na sua conta…</p>
+<script>
+(function(){
+  var h = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
+  var r = { state: h.get("state") || "", t: Date.now() };
+  if (h.get("id_token")) r.id_token = h.get("id_token"); else r.erro = h.get("error") || "sem_token";
+  try { localStorage.setItem("ks_auth", JSON.stringify(r)); } catch (e) {}
+  history.replaceState(null, "", location.pathname);
+  document.getElementById("m").textContent = r.erro ? "Não foi possível entrar. Pode fechar esta janela." : "Pronto! Pode fechar esta janela.";
+  setTimeout(function(){ window.close(); }, 400);
+})();
+</script>
+</body>
+</html>
