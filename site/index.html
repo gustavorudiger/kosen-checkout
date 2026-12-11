@@ -385,7 +385,14 @@
   .sec-title h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:2px;background:var(--acc)}
 
   /* Categorias (marcas) */
-  .marcas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+  .marcas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;background:#fff;border-radius:14px;padding:18px 10px}
+  .marca .mlogo{height:130px;display:grid;place-items:center;padding:0 10px;transition:transform .25s}
+  .marca:hover .mlogo{transform:scale(1.06)}
+  .marca .mlogo span{font-size:clamp(20px,2.3vw,30px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;color:#111;text-align:center;line-height:1}
+  .marca{border:0!important;background:none!important;box-shadow:none!important;align-items:center;text-align:center}
+  .marca:hover{transform:none}
+  .marca b{font-size:14px;font-weight:500;padding:4px 0 0}
+  .marca small{padding:0 0 6px}
   .marca{background:#fff;border:1px solid #e6e6e6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer}
   .marca:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08);border-color:var(--acc)}
   .marca .mf{aspect-ratio:1;background:var(--soft);overflow:hidden}
@@ -448,7 +455,7 @@
   .ou{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:6px 0 2px}
   .ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
 
-  @media (max-width:1100px){ .marcas{grid-template-columns:repeat(4,minmax(0,1fr))} .vit{grid-auto-columns:calc((100% - 3*14px)/4)} }
+  @media (max-width:1100px){ .marcas{grid-template-columns:repeat(3,minmax(0,1fr))} .vit{grid-auto-columns:calc((100% - 3*14px)/4)} }
   @media (max-width:900px){
     .hd .row1{height:64px;gap:10px}
     .hd .burger{display:grid}
@@ -467,7 +474,7 @@
     .vit{grid-auto-columns:calc((100% - 2*12px)/2.4);gap:12px}
   }
   @media (max-width:600px){
-    .marcas{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .marcas{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.marca .mlogo{height:80px}.marca .mlogo span{font-size:17px}
     .marca b{font-size:13px;padding:8px 8px 0}.marca small{padding:0 8px 8px;font-size:11px}
     .g2{height:130px;padding:16px}.g2 h3{font-size:24px}
     .stt h2,.sec-title h2{font-size:22px}
@@ -1314,11 +1321,8 @@ function mini(p){
       <div class="pixl">${brl(pix(p.preco))} no PIX</div></div></div></div>`;
 }
 function renderMarcas(){
-  const top = contaMarcas().slice(0,7);
-  const foto = m => (novos(PRODUTOS).find(p=>p.img && marcaDe(p)===m)||{}).img;
-  $("marcas").innerHTML = top.map(([m,n])=>{ const f=foto(m);
-    return `<a href="#produtos" class="marca" onclick="verMarca('${m}')"><div class="mf">${f?`<img src="${f}" alt="${nomeMarca(m)}" loading="lazy">`:""}</div><b>${nomeMarca(m)}</b><small>${n} modelos</small></a>`; }).join("")
-    + `<a href="#produtos" class="marca" onclick="go('','all')"><div class="mf" style="display:grid;place-items:center;background:#0d0d0d;color:#fff;font-size:34px;font-weight:800">+</div><b>Todas</b><small>${PRODUTOS.filter(p=>!p.teste).length} modelos</small></a>`;
+  const top = contaMarcas().slice(0,6);
+  $("marcas").innerHTML = top.map(([m,n])=>`<a href="#produtos" class="marca" onclick="verMarca('${m}')" aria-label="${nomeMarca(m)}"><div class="mlogo"><span>${nomeMarca(m)}</span></div><b>${nomeMarca(m)}</b><small>${n} modelos</small></a>`).join("");
 }
 function renderVitrines(){
   const comFoto = novos(PRODUTOS.filter(p=>p.img && !p.teste && !p.tam.every(t=>p.esgotado.includes(t))));
